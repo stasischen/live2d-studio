@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>逐層看露妮｜Live 2D 工作室</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f7f5fa;color:#342c48;font:16px/1.65 system-ui,"PingFang TC",sans-serif}
+main{width:min(1080px,94%);margin:auto;padding:22px 0}
+header,nav,footer,.controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,footer{justify-content:space-between}
+a{color:#67488e;font-weight:600;text-underline-offset:4px}
+header b{letter-spacing:1px}
+h1{font-size:clamp(24px,4vw,38px);line-height:1.15;margin:24px 0 18px}
+nav{gap:6px;margin-bottom:15px}
+button{font:inherit;font-size:15px;cursor:pointer;background:white;color:#47365e;border:1px solid #dcd6e8;padding:7px 14px;border-radius:12px}
+button:hover{border-color:#75488e}
+button[aria-pressed=true],#next{color:#fff;background:#67488e}
+button:disabled{opacity:.42;cursor:default}
+section{background:white;overflow:hidden;border-radius:20px;border:1px solid #e6dfec;display:grid;grid-template-columns:1.05fr 1fr}
+figure{margin:0;background:#312c48;color:white;padding:18px;display:grid;place-items:center;align-content:center}
+canvas{display:block;width:100%;height:clamp(270px,43vh,445px);object-fit:contain}
+figcaption{font-size:13px;color:#fbe2bd;margin-top:8px}
+article{padding:clamp(20px,3vw,40px);align-self:center}
+#part{font-size:14px;color:#845096;letter-spacing:1px;font-weight:700}
+h2{margin:.4em 0;font-size:25px;line-height:1.35}
+p{margin:12px 0 18px}
+#note{min-height:4.95em}
+input{width:100%;accent-color:#67488e;margin:14px 0}
+.controls{justify-content:space-between}
+footer{margin-top:14px;font-size:14px}
+@media(max-width:700px){section{display:block}canvas{height:29vh;min-height:200px}button{padding:6px 10px}figure{padding:10px}h1{margin:12px 0}main{padding:12px 0}#note{min-height:0}article{padding:16px}header{font-size:14px}nav{flex-wrap:nowrap;overflow-x:auto}nav button{flex-shrink:0}}
+</style>
+<main>
+<header><b>✦ Live 2D 工作室</b><a href="../index.html">操作露妮 ↗</a></header>
+<h1>從原畫到會動的露妮</h1>
+<nav aria-label="拆件部位"></nav>
+<section>
+<figure><canvas width="720" height="680" role="img"></canvas><figcaption>工作檔分層示意　·　可拖曳進度逐步對照</figcaption></figure>
+<article><div aria-live="polite"><div id="part"></div><h2></h2><p id="note"></p></div>
+<a id="sheet">展開這組完整對照圖 ↗</a>
+<input type="range" min="0" value="0" aria-label="拆件步驟">
+<div class="controls"><button id="prev">← 上一步</button><span id="count"></span><button id="next">下一步 →</button></div>
+</article>
+</section>
+<footer><a href="https://github.com/stasischen/live2d-studio/blob/main/docs/cutting.md">圖文拆件手冊</a><a href="https://github.com/stasischen/live2d-studio/blob/main/docs/rigging.md">看綁定與修前修後</a></footer>
+</main>
+<script>
+const groups=[
+['origin','原畫',425,['半身定稿','先把零件疊回去','擴充成全身'],['先看哪些地方被遮住。手後面有頭髮，蝴蝶結後面有衣服。畫面外的腿與鞋需要另外設計。','對齊眼角、袖口與腰線。現在看到的是工作檔的靜態試組，嘴形之後還會由播放器重畫。','固定左上角，往下延伸畫布，放入分開的前後裙片、腿與鞋。']],
+['trace','描邊',406,['從外輪廓下筆','把背景藏起來','放回兩束長髮'],['青線沿頭部實際遮罩走。遇到下巴旁的鬢角，筆尖要繞過捲髮再回到臉緣。','關掉五官看臉底。檢查髮尾和兩側鬢角，確認沒有把背景或眉毛留在底圖。','讓頭與長髮重疊，試移動頭部找出可能露底的地方。']],
+['hair','髮束',320,['找被遮住的範圍','左右長髮','加上後方補底與雙耳','放回頭部'],['從髮根向髮尾追，原畫中有好幾段線條被肩和手擋住。','先延續髮絲，再拆成兩束，髮根固定，髮尾才有空間擺動。','粉色底用來遮住小幅轉向的縫。兩耳各有自己的根部。','確認髮根藏好。這版瀏海和頭飾仍留在臉底。']],
+['face','臉底',338,['辨認眉眼位置','移走五官','加回眉眼','加回口鼻'],['看眉毛和瀏海相交的地方。','順著髮絲補回斜線，保留腮紅。','單獨抬眉，確認底下沒有另一條眉毛。','疊回後和原畫比較眼距、嘴角與下巴。']],
+['eye','眼睛',232,['眼白','瞳孔','上睫毛','下睫毛','眉毛'],['補滿瞳孔原本遮住的地方。','視線移動時用眼裂限制可見範圍。','讓上睫毛壓住瞳孔上緣。','補下方的短線，半閉眼時檢查是否重疊。','眉毛可以獨立抬高。']],
+['mouth','嘴型',186,['口腔','舌頭','上牙','下唇','上唇'],['先看開口的深色底。','舌頭留在下半部。','牙齒跟隨上緣。','下唇決定開口下界。','靜態五件疊齊之後，播放時要讓內部顏色一起受唇形裁切。']],
+['patch','補圖',275,['描出蝴蝶結和月牙','只挖空會怎樣？','接續底下的布料','疊回配件'],['沿緞帶和月牙內凹走一圈，讓外框跟著物件。','此格是挖空示意。配件移開就會露出背景。','把衣服的縫線接回去。這裡只補到小幅擺動需要的範圍。','試擺吊飾，確認底下沒有第二條輪廓。']],
+['chest','胸飾',312,['上衣','蝴蝶結','月牙吊飾'],['底布帶有接觸陰影。','蝴蝶結繞結心小幅起伏。','吊環是旋轉中心，月牙可以晚一點回穩。']],
+['seam','接縫',338,['前臂切線','上臂的圓端','前臂的圓端','接回袖口'],['沿前臂的可見邊緣描出整片。','移開前臂，看青點是否落在上臂圖內。','再關掉上臂，同一個青點也要落在前臂裡。','確保外側只有一條線，內側陰影逐漸淡出。']],
+['arm','手臂',326,['上臂','前臂','拳頭','袖口與緞帶','肩、肘、腕'],['袖子下方也有上臂。','兩段在肘部互相覆蓋。','手腕對準前臂，不靠拉長手指接回。','袖口壓住腕部，緞帶末端可以獨立動。','從肩到肘再折回腕。先固定肩試彎肘，再一起轉。']],
+['skirt','裙片',272,['後裙片','雙腿','前裙片','腰帶'],['先放最遠的內側。','大腿延伸進裙子裡。','前片擋住腿根，踏步時才不會穿到外面。','腰帶留在上衣，蓋住裙片上緣。']],
+['leg','腿腳',440,['大腿','小腿','膝部和蕾絲','鞋面','膝部過渡帶'],['膝下先留一截。','兩端在膝蓋交疊。','補色只蓋中央接縫，蕾絲獨立。','襪腳進入鞋口，轉動時後跟貼住腳踝。','青線之間慢慢交換上下腿的影響。回到工作室按左右踏步，看動態結果。']]
+]
+const q=s=>document.querySelector(s),cv=q('canvas'),ctx=cv.getContext('2d'),range=q('input')
+const steps=groups.flatMap((g,i)=>g[3].map((_,j)=>[i,j]))
+let pos=0,serial=0
+range.max=steps.length-1
+groups.forEach((g,i)=>{const b=document.createElement('button');b.textContent=g[1];b.onclick=()=>show(steps.findIndex(t=>t[0]===i));q('nav').append(b)})
+function show(n){
+ pos=Math.max(0,Math.min(steps.length-1,n))
+ const [i,j]=steps[pos],[file,name,h,titles,notes]=groups[i],token=++serial
+ range.value=pos;q('#count').textContent=(pos+1)+' / '+steps.length
+ q('#prev').disabled=pos===0;q('#next').disabled=pos===steps.length-1
+ q('#part').textContent=name+'　'+(j+1)+' / '+titles.length;q('h2').textContent=titles[j];q('#note').textContent=notes[j]
+ cv.setAttribute('aria-label',name+' · '+titles[j])
+ for(const [k,b] of [...q('nav').children].entries()){b.setAttribute('aria-pressed',i===k);if(i===k&&q('nav').scrollWidth>q('nav').clientWidth)q('nav').scrollLeft=b.offsetLeft-q('nav').clientWidth/2}
+ const img=new Image(),w=Math.floor(1160/titles.length),scale=Math.min(720/(w-12),680/h)
+ ctx.clearRect(0,0,720,680)
+ img.onload=()=>{if(token!==serial)return;const dx=(w-12)*scale,dy=h*scale;ctx.drawImage(img,26+j*w,82,w-12,h,(720-dx)/2,(680-dy)/2,dx,dy);cv.dataset.step=pos}
+ img.onerror=()=>{if(token===serial)q('#note').textContent='圖版未載入，請確認 images/layers 資料夾完整。'}
+ img.src=q('#sheet').href='images/layers/'+file+'.webp'
+}
+range.oninput=()=>show(+range.value);q('#prev').onclick=()=>show(pos-1);q('#next').onclick=()=>show(pos+1)
+show(0)
+</script>
+</html>

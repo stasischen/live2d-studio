@@ -1,0 +1,4 @@
+interface:
+  display_name: "2D 角色拆件與綁定"
+  short_description: "從全身原畫拆件、補圖、綁骨到逐格檢查手勢、鞋面和動作銜接"
+  default_prompt: "請用 $rig-2d-character 檢查角色的圖層、骨架和轉向動作。"
