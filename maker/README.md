@@ -31,3 +31,20 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory web-out
 Open http://127.0.0.1:8000/ and check character.web.report.json for losses. Stop with Ctrl+C. The PSD passes artwork to PSD2Live, **not** the Pose Lab controls. Author parameters in [PSD2Live](https://github.com/tsunehimatoi/psd2live) for a fully rigged model. The third-party CLI is obtained separately.
 
 這步會輸出 .p2lrt、播放器與 WebAssembly。PSD 只帶入原始圖層，網頁滑桿的擺動設定不會轉成模型參數。要做表情、手勢或網格動作，請在原版工具另做[綁定](../docs/rigging.md)。舊版若報缺少 runtime.jar，請核對是否使用上述完整版本。
+
+## 從原畫描圖拆件 / Trace a drawing
+
+依[露妮圖解](../docs/layers.html)的次序找出遮擋與關節。Agent 需要看圖描出輪廓，工具只照路徑切割。範例是假設一張 200 × 200 透明圖，右側矩形手臂接在 (120, 90)。請按自己的圖更換座標。
+
+Use `node cut.cjs source.png cuts.json parts` then `node build.cjs parts/rig.json character-out`. Example cuts.json for a rectangular arm on a 200 × 200 transparent drawing, back to front:
+
+```json
+[
+  {"file":"body.png","erase":["M120 80H190V100H120Z"],"under":[["M110 80H130V100H110Z","#9876AA"]],"breath":true},
+  {"file":"arm.png","keep":"M120 80H190V100H120Z","pivot":[0.6,0.45],"swing":12,"breath":true}
+]
+```
+
+- Use simple PNG filenames (ASCII letters, digits, underscore and hyphen). Each layer starts from the original. Trace new SVG path data in pixels. `keep` clips the source, `erase` removes paths, then `under` paints [path, #RRGGBB] patches behind it. Restore textured areas manually in the resulting PNGs before building.
+- For blinking, erase both eyes from the face and patch the holes. Put the original eyes on layers with `"eye":"open"`. Draw the closed lids as filled paths in `under` on a layer with `"blank":true,"eye":"closed"`. Both states must exist. The PSD starts with lids hidden.
+- Mark all layers that rise together with `"breath":true`, including both eye states. Play animates breathing and blinking. The slider controls swing. Reset returns to open eyes at rest.

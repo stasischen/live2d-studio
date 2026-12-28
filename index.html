@@ -47,7 +47,7 @@ header #make,#guide #copyPrompt{border:none;color:white;background:#68418c;paddi
 <form method="dialog"><button aria-label="Close">×</button></form>
 <h2>讓 AI 幫你製作</h2>
 <p>複製下方指令，和你的 PNG 一起交給 Agent。單張圖可以整體擺動，分層圖可以分別轉動。</p>
-<div id="request" tabindex="0">請讀 <span id="guideUrl">https://stasischen.github.io/live2d-studio/AGENTS.md</span> ，用我附的 PNG 製作可操作的角色網頁和 PSD。請實際執行、測試並交付檔案，保留原圖。</div>
+<div id="request" tabindex="0">請讀 <span id="guideUrl">https://stasischen.github.io/live2d-studio/AGENTS.md</span> ，用我附的 PNG 先描輪廓拆件，再製作有基本動態的角色網頁和分層 PSD。請實際執行、測試並交付檔案，保留原圖。</div>
 <button id="copyPrompt">複製指令</button> <span role="status" id="copied"></span>
 <div class="links">
 <a href="maker/demo.html">操作範例</a>
@@ -99,11 +99,47 @@ header #make,#guide #copyPrompt{border:none;color:white;background:#68418c;paddi
 const LANGS=[['zh-Hant','中文'],['en','English'],['ja','日本語'],['ko','한국어']]
 // 中文: [English, 日本語, 한국어]
 const T={
+
+ "Live 2D 工作室｜手勢比較": ["Live 2D Studio · Gestures", "Live 2D スタジオ・ジェスチャー", "Live 2D 스튜디오 · 제스처"],
+ "← 露妮全身操作": ["← Full body", "← 全身操作", "← 전신 조작"],
+ "並排": ["Side by side", "並べる", "나란히"],
+ "拉桿對照": ["Wipe", "スライダー", "슬라이더"],
+ "只看新版": ["New only", "新版のみ", "새 버전만"],
+ "修改前": ["Before", "修正前", "수정 전"],
+ "修訂版": ["After", "修正後", "수정 후"],
+ "角色右手": ["Right hand", "右手", "오른손"],
+ "角色左手": ["Left hand", "左手", "왼손"],
+ "含手肘": ["Elbow", "肘まで", "팔꿈치"],
+ "按讚": ["Thumbs up", "いいね", "좋아요"],
+ "雙手愛心": ["Heart", "両手ハート", "양손 하트"],
+ "翻掌": ["Flip", "手を返す", "뒤집기"],
+ "握麥": ["Mic", "マイク", "마이크"],
+ "播放": ["Play", "再生", "재생"],
+ "暫停": ["Pause", "一時停止", "일시정지"],
+ "進一格": ["Next frame", "次のコマ", "다음 프레임"],
+ "退一格": ["Previous frame", "前のコマ", "이전 프레임"],
+ "前後分界": ["Comparison divider", "比較位置", "비교 경계"],
+ "同步動作進度": ["Gesture progress", "動作の進み具合", "동작 진행률"],
+ "同步鏡頭": ["Linked views", "同期カメラ", "화면 동기화"],
+ "兩側同步": ["In sync", "左右同期", "양쪽 동기화"],
+ "保留基準造型": ["Original reference", "基準を維持", "기준 형태 유지"],
+ "正在載入角色…": ["Loading…", "読み込み中…", "불러오는 중…"],
+ "食指和中指分開，拇指輕扣無名指": ["Separate the index and middle fingers. Rest the thumb on the ring finger.", "人差し指と中指を開き、親指を薬指に添える。", "검지와 중지를 벌리고 엄지를 약지에 댑니다."],
+ "食指延伸，其他手指向掌心收攏": ["Extend the index finger and curl the others.", "人差し指を伸ばし、他の指を曲げる。", "검지를 펴고 나머지 손가락을 접습니다."],
+ "讓四指自然錯開": ["Stagger the fingers naturally.", "四本の指を自然にずらす。", "네 손가락의 위치를 자연스럽게 조절합니다."],
+ "從放鬆姿勢向外展開": ["Open the relaxed hand.", "力を抜いた手を開く。", "편한 자세에서 손을 폅니다."],
+ "拇指上揚，四指向掌心收攏": ["Raise the thumb and curl the fingers.", "親指を立て、四本の指を曲げる。", "엄지를 세우고 네 손가락을 접습니다."],
+ "拇指與食指交叉，後三指收合": ["Cross the thumb and index finger. Fold the rest.", "親指と人差し指を交差させ、残りを曲げる。", "엄지와 검지를 교차하고 나머지는 접습니다."],
+ "沿用指定的手繪愛心，核對左右接點": ["Check where the two hands meet in the heart.", "両手で作るハートの接点を確認。", "양손 하트의 접점을 확인하세요."],
+ "從掌心轉至手背，檢查前臂與手腕": ["Check the wrist and forearm as the hand turns.", "手の甲を見せるときの前腕と手首を確認。", "손을 뒤집을 때 팔뚝과 손목을 확인하세요."],
+ "確認收指的長度與層次": ["Check finger length and overlap.", "曲げた指の長さと重なりを確認。", "접힌 손가락 길이와 겹침을 확인하세요."],
+ "確認手指包覆麥克風的位置": ["Check the grip around the microphone.", "マイクを握る指の位置を確認。", "마이크를 잡는 손가락의 위치를 확인하세요."]
+,
  "選圖試動":["Animate an image","絵を動かす","그림 움직이기"],
  "讓 AI 幫你製作":["Create with AI", "AI と作る", "AI로 만들기"],
  "複製下方指令，和你的 PNG 一起交給 Agent。單張圖可以整體擺動，分層圖可以分別轉動。":["Send this prompt and your PNG to an agent. A single image swings as one piece. Layers can rotate separately.", "この指示と PNG をエージェントに渡します。1 枚の絵は全体が揺れ、レイヤーは個別に回転できます。", "아래 지시문과 PNG를 에이전트에 보내세요. 한 장이면 전체가 움직이고 레이어는 따로 회전해요."],
  "請讀":["Read", "参照", "참조"],
- "，用我附的 PNG 製作可操作的角色網頁和 PSD。請實際執行、測試並交付檔案，保留原圖。":["and use my attached PNG to build an interactive character page and PSD. Run it, test it and return both files. Preserve the original.", "を読み、添付 PNG から操作できるキャラクターのページと PSD を作成してください。実行と動作確認をして両方を渡し、原画は残してください。", "를 읽고 첨부한 PNG로 조작 가능한 캐릭터 페이지와 PSD를 만들어 주세요. 실행과 테스트 후 두 파일을 전달하고 원본을 보존해 주세요."],
+ "，用我附的 PNG 先描輪廓拆件，再製作有基本動態的角色網頁和分層 PSD。請實際執行、測試並交付檔案，保留原圖。":["and use my attached PNG to trace and separate the parts, then build an animated character page and layered PSD. Run it, test it and return both files. Preserve the original.", "を読み、添付 PNG の輪郭をなぞってパーツを分け、動くキャラクターのページとレイヤー付き PSD を作成してください。実行と動作確認をして両方を渡し、原画は残してください。", "를 읽고 첨부한 PNG의 윤곽을 따라 파츠를 나누고 움직이는 캐릭터 페이지와 레이어가 있는 PSD를 만들어 주세요. 실행과 테스트 후 두 파일을 전달하고 원본을 보존해 주세요."],
  "複製指令":["Copy prompt", "指示をコピー", "지시문 복사"],
  "操作範例":["Try the demo", "作例を試す", "예제 체험"],
  "Agent 指南":["Agent guide", "エージェントガイド", "에이전트 가이드"],
@@ -240,7 +276,9 @@ const T={
 const SEP=/(　／　|　·　)/
 const han=/[㐀-鿿]/
 const pick=()=>{
- const want=[new URLSearchParams(location.search).get('lang'),localStorage.getItem('studio-lang'),...navigator.languages]
+ let saved
+ try{saved=localStorage.getItem('studio-lang')}catch{}
+ const want=[new URLSearchParams(location.search).get('lang'),saved,...navigator.languages]
  for(const w of want){
   if(!w)continue
   const l=w.toLowerCase()
@@ -290,13 +328,17 @@ function apply(){
  title??=document.title
  document.title=translate(title)
  walk(document.body)
+ for(const a of document.querySelectorAll('a[href^="hands.html"],a[href^="index.html"]'))
+  a.href=a.getAttribute('href').split('?')[0]+'?lang='+lang
 }
 const menu=document.createElement('select')
 menu.id='lang';menu.setAttribute('aria-label','Language')
 menu.style.cssText='position:absolute;top:12px;right:12px;z-index:3;padding:5px 8px;border-radius:999px;border:0;background:#ffffffd9;color:#403752;font:13px system-ui;box-shadow:0 2px 8px #0002'
 for(const [code,name] of LANGS)menu.add(new Option(name,code,false,code===lang))
 menu.onchange=()=>{lang=menu.value;try{localStorage.setItem('studio-lang',lang)}catch{};apply()}
-document.querySelector('article').append(menu)
+const bar=document.querySelector('#ab .brand')
+if(bar){menu.style.position='static';bar.after(menu)}
+else document.querySelector('article').append(menu)
 new MutationObserver(records=>{
  for(const r of records){
   if(r.type==='characterData')text(r.target)

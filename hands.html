@@ -132,7 +132,7 @@ main section,main article,#stage{width:100%!important;height:100%!important;disp
 <form method="dialog"><button aria-label="Close">×</button></form>
 <h2>讓 AI 幫你製作</h2>
 <p>複製下方指令，和你的 PNG 一起交給 Agent。單張圖可以整體擺動，分層圖可以分別轉動。</p>
-<div id="request" tabindex="0">請讀 <span id="guideUrl">https://stasischen.github.io/live2d-studio/AGENTS.md</span> ，用我附的 PNG 製作可操作的角色網頁和 PSD。請實際執行、測試並交付檔案，保留原圖。</div>
+<div id="request" tabindex="0">請讀 <span id="guideUrl">https://stasischen.github.io/live2d-studio/AGENTS.md</span> ，用我附的 PNG 先描輪廓拆件，再製作有基本動態的角色網頁和分層 PSD。請實際執行、測試並交付檔案，保留原圖。</div>
 <button id="copyPrompt">複製指令</button> <span role="status" id="copied"></span>
 <div class="links">
 <a href="maker/demo.html">操作範例</a>
@@ -168,6 +168,264 @@ main section,main article,#stage{width:100%!important;height:100%!important;disp
 <div class="abrow"><div id="caption">正在載入角色…</div><div id="statusAB">同步鏡頭</div></div></div>
 </div>
 
+<script>
+// 工作室介面翻譯。程式內部仍用中文當鍵值，這裡只在顯示時換成所選語言，
+// 包括程式之後才寫進畫面的文字。語言選單放在角色畫面右上角。語言依序取網址 ?lang=、上次的選擇、瀏覽器語言。
+;(()=>{
+const LANGS=[['zh-Hant','中文'],['en','English'],['ja','日本語'],['ko','한국어']]
+// 中文: [English, 日本語, 한국어]
+const T={
+
+ "Live 2D 工作室｜手勢比較": ["Live 2D Studio · Gestures", "Live 2D スタジオ・ジェスチャー", "Live 2D 스튜디오 · 제스처"],
+ "← 露妮全身操作": ["← Full body", "← 全身操作", "← 전신 조작"],
+ "並排": ["Side by side", "並べる", "나란히"],
+ "拉桿對照": ["Wipe", "スライダー", "슬라이더"],
+ "只看新版": ["New only", "新版のみ", "새 버전만"],
+ "修改前": ["Before", "修正前", "수정 전"],
+ "修訂版": ["After", "修正後", "수정 후"],
+ "角色右手": ["Right hand", "右手", "오른손"],
+ "角色左手": ["Left hand", "左手", "왼손"],
+ "含手肘": ["Elbow", "肘まで", "팔꿈치"],
+ "按讚": ["Thumbs up", "いいね", "좋아요"],
+ "雙手愛心": ["Heart", "両手ハート", "양손 하트"],
+ "翻掌": ["Flip", "手を返す", "뒤집기"],
+ "握麥": ["Mic", "マイク", "마이크"],
+ "播放": ["Play", "再生", "재생"],
+ "暫停": ["Pause", "一時停止", "일시정지"],
+ "進一格": ["Next frame", "次のコマ", "다음 프레임"],
+ "退一格": ["Previous frame", "前のコマ", "이전 프레임"],
+ "前後分界": ["Comparison divider", "比較位置", "비교 경계"],
+ "同步動作進度": ["Gesture progress", "動作の進み具合", "동작 진행률"],
+ "同步鏡頭": ["Linked views", "同期カメラ", "화면 동기화"],
+ "兩側同步": ["In sync", "左右同期", "양쪽 동기화"],
+ "保留基準造型": ["Original reference", "基準を維持", "기준 형태 유지"],
+ "正在載入角色…": ["Loading…", "読み込み中…", "불러오는 중…"],
+ "食指和中指分開，拇指輕扣無名指": ["Separate the index and middle fingers. Rest the thumb on the ring finger.", "人差し指と中指を開き、親指を薬指に添える。", "검지와 중지를 벌리고 엄지를 약지에 댑니다."],
+ "食指延伸，其他手指向掌心收攏": ["Extend the index finger and curl the others.", "人差し指を伸ばし、他の指を曲げる。", "검지를 펴고 나머지 손가락을 접습니다."],
+ "讓四指自然錯開": ["Stagger the fingers naturally.", "四本の指を自然にずらす。", "네 손가락의 위치를 자연스럽게 조절합니다."],
+ "從放鬆姿勢向外展開": ["Open the relaxed hand.", "力を抜いた手を開く。", "편한 자세에서 손을 폅니다."],
+ "拇指上揚，四指向掌心收攏": ["Raise the thumb and curl the fingers.", "親指を立て、四本の指を曲げる。", "엄지를 세우고 네 손가락을 접습니다."],
+ "拇指與食指交叉，後三指收合": ["Cross the thumb and index finger. Fold the rest.", "親指と人差し指を交差させ、残りを曲げる。", "엄지와 검지를 교차하고 나머지는 접습니다."],
+ "沿用指定的手繪愛心，核對左右接點": ["Check where the two hands meet in the heart.", "両手で作るハートの接点を確認。", "양손 하트의 접점을 확인하세요."],
+ "從掌心轉至手背，檢查前臂與手腕": ["Check the wrist and forearm as the hand turns.", "手の甲を見せるときの前腕と手首を確認。", "손을 뒤집을 때 팔뚝과 손목을 확인하세요."],
+ "確認收指的長度與層次": ["Check finger length and overlap.", "曲げた指の長さと重なりを確認。", "접힌 손가락 길이와 겹침을 확인하세요."],
+ "確認手指包覆麥克風的位置": ["Check the grip around the microphone.", "マイクを握る指の位置を確認。", "마이크를 잡는 손가락의 위치를 확인하세요."]
+,
+ "選圖試動":["Animate an image","絵を動かす","그림 움직이기"],
+ "讓 AI 幫你製作":["Create with AI", "AI と作る", "AI로 만들기"],
+ "複製下方指令，和你的 PNG 一起交給 Agent。單張圖可以整體擺動，分層圖可以分別轉動。":["Send this prompt and your PNG to an agent. A single image swings as one piece. Layers can rotate separately.", "この指示と PNG をエージェントに渡します。1 枚の絵は全体が揺れ、レイヤーは個別に回転できます。", "아래 지시문과 PNG를 에이전트에 보내세요. 한 장이면 전체가 움직이고 레이어는 따로 회전해요."],
+ "請讀":["Read", "参照", "참조"],
+ "，用我附的 PNG 先描輪廓拆件，再製作有基本動態的角色網頁和分層 PSD。請實際執行、測試並交付檔案，保留原圖。":["and use my attached PNG to trace and separate the parts, then build an animated character page and layered PSD. Run it, test it and return both files. Preserve the original.", "を読み、添付 PNG の輪郭をなぞってパーツを分け、動くキャラクターのページとレイヤー付き PSD を作成してください。実行と動作確認をして両方を渡し、原画は残してください。", "를 읽고 첨부한 PNG의 윤곽을 따라 파츠를 나누고 움직이는 캐릭터 페이지와 레이어가 있는 PSD를 만들어 주세요. 실행과 테스트 후 두 파일을 전달하고 원본을 보존해 주세요."],
+ "複製指令":["Copy prompt", "指示をコピー", "지시문 복사"],
+ "操作範例":["Try the demo", "作例を試す", "예제 체험"],
+ "Agent 指南":["Agent guide", "エージェントガイド", "에이전트 가이드"],
+ "安裝 Skill":["Install Skill", "Skill を導入", "Skill 설치"],
+ "製作工具":["Maker tools", "制作ツール", "제작 도구"],
+ "圖文教學":["Tutorials", "図解ガイド", "제작 가이드"],
+ "露妮 PSD":["Lunni PSD", "ルニ PSD", "루니 PSD"],
+ "已複製":["Copied", "コピーしました", "복사 완료"],
+ "請手動複製":["Copy manually", "手動でコピー", "직접 복사하세요"],
+
+ 'Live 2D 工作室':['Live 2D Studio','Live 2D スタジオ','Live 2D 스튜디오'],
+ 'Live 2D 工作室｜全身與手勢':['Live 2D Studio | Full Body & Gestures','Live 2D スタジオ｜全身とジェスチャー','Live 2D 스튜디오｜전신과 제스처'],
+ '♡ 雙手比心':['♡ Two-hand heart','♡ 両手ハート','♡ 양손 하트'],
+ '雙手比心':['Two-hand heart','両手ハート','양손 하트'],
+ '自然垂手':['Arms down','腕を下ろす','팔 내리기'],
+ '左右踏步':['Side steps','左右ステップ','좌우 스텝'],
+ '停止踏步':['Stop steps','ステップ停止','스텝 멈추기'],
+ '造型':['Outfit','コーデ','코디'],
+ '揮手':['Wave','手を振る','손 흔들기'],
+ '輪播表情':['Cycle faces','表情を順番に','표정 순환'],
+ '暫停輪播':['Pause cycle','順番を停止','순환 멈추기'],
+ '播放試鏡':['Play audition','演技を再生','오디션 재생'],
+ '停止試鏡':['Stop audition','演技を停止','오디션 멈추기'],
+ '回正':['Reset','リセット','초기화'],
+ '控制面板':['Control panel','コントロールパネル','컨트롤 패널'],
+ '手勢':['Gestures','手','제스처'],
+ '腳步':['Legs','足','다리'],
+ '表情':['Faces','表情','표정'],
+ '動態':['Motion','動き','움직임'],
+ '聲音':['Voice','音声','음성'],
+ '露妮':['Lunni','ルニ','루니'],
+ '✦　露妮':['✦　Lunni','✦　ルニ','✦　루니'],
+ '✦ 露妮':['✦ Lunni','✦ ルニ','✦ 루니'],
+ '露妮載入中…':['Loading Lunni…','ルニを読み込み中…','루니 불러오는 중…'],
+ '露妮造型':['Lunni\'s looks','ルニのコーデ','루니 코디'],
+ '衣裝':['Outfit','衣装','의상'],
+ '月光奶油':['Moonlight Cream','ムーンライトクリーム','문라이트 크림'],
+ '耳型':['Ears','耳の形','귀 모양'],
+ '兔耳':['Rabbit ears','うさ耳','토끼 귀'],
+ '長兔耳':['Long rabbit ears','ロングうさ耳','긴 토끼 귀'],
+ '絨毛貓耳':['Fluffy cat ears','もふもふ猫耳','복슬복슬 고양이 귀'],
+ '動耳朵':['Wiggle ears','耳をぴこぴこ','귀 쫑긋'],
+ '儲存搭配':['Save look','コーデを保存','코디 저장'],
+ '套用搭配':['Load look','コーデを呼び出す','코디 불러오기'],
+ '已存到這個瀏覽器':['Saved in this browser','このブラウザに保存しました','이 브라우저에 저장했어요'],
+ '瀏覽器未允許儲存':['This browser does not allow saving','このブラウザでは保存できません','이 브라우저에서는 저장할 수 없어요'],
+ '還沒有儲存搭配':['No saved look yet','保存したコーデはまだありません','저장한 코디가 아직 없어요'],
+ '已套用搭配':['Look loaded','コーデを呼び出しました','코디를 불러왔어요'],
+ '無法讀取搭配':['Could not read the saved look','コーデを読み込めませんでした','코디를 읽지 못했어요'],
+ '背景':['Background','背景','배경'],
+ '星空':['Starry sky','星空','별하늘'],
+ '白底':['White','白','흰색'],
+ '深色':['Dark','ダーク','어두운 색'],
+ '綠幕':['Green screen','グリーンバック','그린 스크린'],
+ '手勢比較':['Gesture comparison','ジェスチャー比較','제스처 비교'],
+ '拆件圖解':['Layer guide','パーツ分け図解','파츠 분리 도해'],
+ '上半身':['Upper body','上半身','상반신'],
+ '臉部特寫':['Face close-up','顔アップ','얼굴 클로즈업'],
+ '全身':['Full body','全身','전신'],
+ '完整造型':['Full look','全体','전체 모습'],
+ '平常':['Neutral','ふつう','평소'],
+ '微笑':['Smile','ほほえみ','미소'],
+ '開懷':['Big laugh','大笑い','활짝 웃음'],
+ '眨單眼':['Wink','ウインク','윙크'],
+ '害羞':['Shy','照れ','수줍음'],
+ '心動':['Smitten','ときめき','설렘'],
+ '得意':['Smug','ドヤ顔','의기양양'],
+ '吐舌':['Tongue out','あっかんべー','메롱'],
+ '驚喜':['Surprised','びっくり','깜짝'],
+ '好奇':['Curious','興味しんしん','궁금'],
+ '困倦':['Sleepy','ねむい','졸림'],
+ '鼓腮':['Pouty','ぷくー','뾰로통'],
+ '擔心':['Worried','しんぱい','걱정'],
+ '淚眼':['Teary','うるうる','글썽'],
+ '生氣':['Angry','おこ','화남'],
+ '元氣':['Cheerful','元気','발랄'],
+ '表情　·　16 種':['16 expressions','表情　·　16種','표정　·　16가지'],
+ '表情強度':['Expression strength','表情の強さ','표정 강도'],
+ '嘴巴開合':['Mouth open','口の開き','입 벌림'],
+ '眨眼':['Blink','まばたき','눈 깜빡임'],
+ '轉頭方向':['Head direction','顔の向き','고개 방향'],
+ '正面':['Front','正面','정면'],
+ '跟隨游標':['Follow cursor','カーソルを見る','커서 바라보기'],
+ '在畫面上移動游標或拖曳，讓露妮看向你。點選方向可固定角度。':['Move or drag over the stage and Lunni will look at you. Pick a direction to hold that angle.','画面上でカーソルを動かすかドラッグすると、ルニがこちらを見ます。方向を選ぶと角度を固定できます。','화면에서 커서를 움직이거나 드래그하면 루니가 당신을 바라봐요. 방향을 고르면 각도가 고정돼요.'],
+ '自然待機':['Idle motion','待機モーション','대기 모션'],
+ '說話動作':['Talking motion','話すときの動き','말할 때 동작'],
+ '髮束與衣飾動態':['Hair and outfit sway','髪と衣装の揺れ','머리카락과 옷 흔들림'],
+ '微風強度':['Breeze','そよ風の強さ','바람 세기'],
+ '身體傾斜':['Body lean','体の傾き','몸 기울기'],
+ '縮短頸部':['Shorter neck','首を短く','목 짧게'],
+ '重心左右':['Weight shift','重心の左右','무게중심 좌우'],
+ '站姿與腳步':['Stance and steps','立ち姿と足さばき','자세와 스텝'],
+ '控制腿部':['Leg to control','動かす脚','움직일 다리'],
+ '畫面左腿':['Leg on screen left','画面左の脚','화면 왼쪽 다리'],
+ '畫面右腿':['Leg on screen right','画面右の脚','화면 오른쪽 다리'],
+ '控制手臂':['Arm to control','動かす腕','움직일 팔'],
+ '畫面左手':['Arm on screen left','画面左の腕','화면 왼쪽 팔'],
+ '畫面右手':['Arm on screen right','画面右の腕','화면 오른쪽 팔'],
+ '抬腿':['Lift leg','脚を上げる','다리 들기'],
+ '站好':['Stand','まっすぐ立つ','바로 서기'],
+ '向前抬腿':['Lift forward','前に上げる','앞으로 들기'],
+ '向後屈膝':['Bend knee back','ひざを後ろに曲げる','무릎 뒤로 굽히기'],
+ '內轉 ↔ 外轉':['Turn in ↔ out','内向き ↔ 外向き','안쪽 ↔ 바깥쪽'],
+ '鞋尖傾斜':['Toe tilt','つま先の傾き','발끝 기울기'],
+ '手部特寫':['Hand close-up','手のアップ','손 클로즈업'],
+ '離開特寫':['Leave close-up','アップを解除','클로즈업 해제'],
+ '手臂回正':['Reset arms','腕をリセット','팔 초기화'],
+ '肩膀':['Shoulder','肩','어깨'],
+ '手肘':['Elbow','ひじ','팔꿈치'],
+ '手腕':['Wrist','手首','손목'],
+ '手掌開合':['Hand open','手の開き','손 펴기'],
+ '五指控制':['Each finger','指ごとの操作','손가락별 조작'],
+ '全開':['Open all','全部開く','모두 펴기'],
+ '循環開合':['Loop open/close','開閉をくり返す','펴기·쥐기 반복'],
+ '停止開合':['Stop loop','くり返し停止','반복 멈추기'],
+ '拇指':['Thumb','親指','엄지'],
+ '食指':['Index','人差し指','검지'],
+ '中指':['Middle','中指','중지'],
+ '無名指':['Ring','薬指','약지'],
+ '小指':['Little','小指','새끼'],
+ '握拳':['Fist','グー','주먹'],
+ '放鬆':['Relaxed','リラックス','편하게'],
+ '張掌':['Open palm','パー','손바닥'],
+ '比耶':['Peace','ピース','브이'],
+ '指向':['Point','指さし','가리키기'],
+ '讚':['Thumbs up','グッド','엄지 척'],
+ '指愛心':['Finger heart','指ハート','손가락 하트'],
+ '翻手背':['Back of hand','手の甲','손등'],
+ '✦ 魔法握麥':['✦ Magic mic','✦ 魔法のマイク','✦ 마법 마이크'],
+ '韓文自我介紹':['Korean self-introduction','韓国語の自己紹介','한국어 자기소개'],
+ '換音檔':['Change audio','音声を変更','오디오 바꾸기'],
+ '顯示骨架':['Show skeleton','ボーンを表示','뼈대 보기'],
+}
+const SEP=/(　／　|　·　)/
+const han=/[㐀-鿿]/
+const pick=()=>{
+ let saved
+ try{saved=localStorage.getItem('studio-lang')}catch{}
+ const want=[new URLSearchParams(location.search).get('lang'),saved,...navigator.languages]
+ for(const w of want){
+  if(!w)continue
+  const l=w.toLowerCase()
+  if(l.startsWith('zh'))return 'zh-Hant'
+  for(const [code] of LANGS)if(l.startsWith(code))return code
+ }
+ return 'en'
+}
+let lang=pick()
+const column=()=>LANGS.findIndex(([code])=>code===lang)-1
+function translate(zh){
+ const i=column()
+ if(i<0||!han.test(zh))return zh
+ if(T[zh])return T[zh][i]
+ const parts=zh.split(SEP)
+ return parts.length>1?parts.map(p=>T[p]?.[i]??p).join(''):zh
+}
+// 記住每個文字節點與屬性的中文原文，切換語言時從原文重新翻譯。
+const source=new WeakMap(),written=new WeakMap(),attrs=['aria-label','title']
+function text(node){
+ if(written.get(node)!==node.data)source.set(node,node.data)
+ const raw=source.get(node),[,lead,body,tail]=raw.match(/^(\s*)([^]*?)(\s*)$/)
+ const out=lead+translate(body)+tail
+ written.set(node,out)
+ if(node.data!==out)node.data=out
+}
+function element(el){
+ for(const name of attrs){
+  if(!el.hasAttribute(name))continue
+  const key='i18n'+name.replace(/-./,m=>m[1].toUpperCase())
+  const value=el.getAttribute(name)
+  if(el.dataset[key+'Out']!==value)el.dataset[key]=value
+  const out=translate(el.dataset[key])
+  el.dataset[key+'Out']=out
+  if(value!==out)el.setAttribute(name,out)
+ }
+}
+function walk(root){
+ if(root.nodeType===3){if(root.parentNode?.nodeName!=='SCRIPT'&&root.parentNode?.nodeName!=='STYLE')text(root);return}
+ if(root.nodeType!==1||root.nodeName==='SCRIPT'||root.nodeName==='STYLE'||root.id==='lang')return
+ element(root)
+ for(const child of root.childNodes)walk(child)
+}
+let title
+function apply(){
+ document.documentElement.lang=lang
+ title??=document.title
+ document.title=translate(title)
+ walk(document.body)
+ for(const a of document.querySelectorAll('a[href^="hands.html"],a[href^="index.html"]'))
+  a.href=a.getAttribute('href').split('?')[0]+'?lang='+lang
+}
+const menu=document.createElement('select')
+menu.id='lang';menu.setAttribute('aria-label','Language')
+menu.style.cssText='position:absolute;top:12px;right:12px;z-index:3;padding:5px 8px;border-radius:999px;border:0;background:#ffffffd9;color:#403752;font:13px system-ui;box-shadow:0 2px 8px #0002'
+for(const [code,name] of LANGS)menu.add(new Option(name,code,false,code===lang))
+menu.onchange=()=>{lang=menu.value;try{localStorage.setItem('studio-lang',lang)}catch{};apply()}
+const bar=document.querySelector('#ab .brand')
+if(bar){menu.style.position='static';bar.after(menu)}
+else document.querySelector('article').append(menu)
+new MutationObserver(records=>{
+ for(const r of records){
+  if(r.type==='characterData')text(r.target)
+  else if(r.type==='attributes')element(r.target)
+  else r.addedNodes.forEach(walk)
+ }
+}).observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:attrs})
+apply()
+window.studioLanguage=code=>{menu.value=code;menu.onchange()}
+})()
+</script>
 <script type="module">
 // PSD2Live web player: plays a .p2lrt rig with the PSD2Live runtime (WebAssembly) on a WebGL canvas.
 // MIT License.

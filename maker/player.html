@@ -16,17 +16,23 @@ const layers=/*LAYERS*/[];
 const slider=document.querySelector('input'), play=document.querySelector('#play')
 for(const layer of layers){
  const img=layer.img=new Image()
+ img.hidden=layer.eye==='closed'
  img.alt=''
  img.src='data:image/png;base64,'+layer.src
  document.querySelector('#scene').append(img)
 }
+let elapsed=0
 function pose(){
  document.querySelector('output').textContent=slider.value+'%'
- for(const {img,pivot,swing} of layers){
+ for(const {img,pivot,swing,eye,breath} of layers){
+  const blink=elapsed%3200>=3030
+  img.hidden=eye==='closed'?!blink:eye==='open'&&blink
+  if(img.hidden||!img.naturalWidth)continue
   const scale=Math.min(img.clientWidth/img.naturalWidth,img.clientHeight/img.naturalHeight)
   img.style.transformOrigin=[img.naturalWidth,img.naturalHeight].map((n,i)=>
     'calc(50% + '+(n*scale*(pivot[i]-.5))+'px)').join(' ')
-  img.style.transform='rotate('+(slider.value*swing/100)+'deg)'
+  const lift=breath?'translateY('+(-.006*img.naturalHeight*scale*Math.sin(elapsed/640))+'px) ':''
+  img.style.transform=lift+'rotate('+(slider.value*swing/100)+'deg)'
  }
 }
 let frame
@@ -34,11 +40,11 @@ function stop(){cancelAnimationFrame(frame);frame=null;play.textContent='Play'}
 play.onclick=()=>{
  if(frame)return stop()
  play.textContent='Pause'
- const start=performance.now(), phase=Math.asin(slider.value/100)
- function step(t){slider.value=Math.round(100*Math.sin((t-start)/480+phase));pose();frame=requestAnimationFrame(step)}
+ const start=performance.now(), previous=elapsed, phase=Math.asin(slider.value/100)
+ function step(t){elapsed=previous+t-start;slider.value=Math.round(100*Math.sin((t-start)/480+phase));pose();frame=requestAnimationFrame(step)}
  frame=requestAnimationFrame(step)
 }
 slider.oninput=()=>{stop();pose()}
-document.querySelector('#reset').onclick=()=>{stop();slider.value=0;pose()}
+document.querySelector('#reset').onclick=()=>{stop();elapsed=0;slider.value=0;pose()}
 window.onresize=window.onload=pose
 </script></html>
