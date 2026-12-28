@@ -1,5 +1,9 @@
 # Live 2D Studio
 
+[Animate a picture in your browser](https://stasischen.github.io/live2d-studio/maker/)
+
+**[Create with AI](AGENTS.md)** · [PNG → HTML + PSD](maker/README.md) · [Demo](https://stasischen.github.io/live2d-studio/maker/demo.html) · [PSD2Live](https://github.com/tsunehimatoi/psd2live)
+
 [中文](README.md)　｜　**English**　｜　[日本語](README.ja.md)　｜　[한국어](README.ko.md)
 
 [Play with the full-body character](https://stasischen.github.io/live2d-studio/?lang=en)　｜　[Compare gestures frame by frame](https://stasischen.github.io/live2d-studio/hands.html)　｜　[Illustrated workflow](https://github.com/stasischen/live2d-studio/tree/main/docs)　｜　[Install the Skill](https://github.com/stasischen/live2d-studio/tree/main/skills/rig-2d-character)
@@ -32,7 +36,7 @@ From cutting the original art into layers, patching hidden areas and rigging, to
 
 Download the whole repo, run `python3 -m http.server 8000 --bind 127.0.0.1` in its root folder and open the [local studio](http://127.0.0.1:8000/). Use desktop Chrome with WebGL. Each HTML file is about 12 MB, so wait for the character to appear on first load.
 
-This is a packaged browser demo. The character data, textures and demo audio are embedded in the pages. Character-building tools and Cubism models are not included. The gesture comparison works best on a wide desktop screen.
+This is a packaged browser demo. The character data, textures and demo audio are embedded in the pages. A separate PNG Maker is included. Cubism models are not included. The gesture comparison works best on a wide desktop screen.
 
 ## Layered PSD
 

@@ -1,5 +1,9 @@
 # Live 2D スタジオ
 
+[インストール不要で絵を動かす](https://stasischen.github.io/live2d-studio/maker/)
+
+**[AI と作る](AGENTS.md)** · [PNG → HTML + PSD](maker/README.md) · [Demo](https://stasischen.github.io/live2d-studio/maker/demo.html) · [PSD2Live](https://github.com/tsunehimatoi/psd2live)
+
 [中文](README.md)　｜　[English](README.en.md)　｜　**日本語**　｜　[한국어](README.ko.md)
 
 [全身キャラクターを動かす](https://stasischen.github.io/live2d-studio/?lang=ja)　｜　[ジェスチャーをコマ送りで比較](https://stasischen.github.io/live2d-studio/hands.html)　｜　[図解の制作手順](https://github.com/stasischen/live2d-studio/tree/main/docs)　｜　[Skill をインストール](https://github.com/stasischen/live2d-studio/tree/main/skills/rig-2d-character)
@@ -32,7 +36,7 @@
 
 リポジトリをまるごとダウンロードし、ルートで `python3 -m http.server 8000 --bind 127.0.0.1` を実行して [ローカルのスタジオ](http://127.0.0.1:8000/) を開きます。WebGL が使えるデスクトップ版 Chrome を使ってください。HTML は 1 ファイル約 12 MB なので、初回はキャラクターが表示されるまで少し待ちます。
 
-これはブラウザ向けにまとめたデモ版です。キャラクターデータ、テクスチャ、デモ音声はページに埋め込まれています。キャラクター制作ツールと Cubism モデルは含まれていません。ジェスチャー比較は横幅の広いデスクトップ画面向けです。
+これはブラウザ向けにまとめたデモ版です。キャラクターデータ、テクスチャ、デモ音声はページに埋め込まれています。PNG 制作ツールは別に付属します。Cubism モデルは含まれていません。ジェスチャー比較は横幅の広いデスクトップ画面向けです。
 
 ## パーツ分け PSD
 

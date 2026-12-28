@@ -1,5 +1,9 @@
 # Live 2D 工作室
 
+[選圖試動，免安裝](https://stasischen.github.io/live2d-studio/maker/)
+
+**[讓 AI 幫你製作](AGENTS.md)** · [PNG → HTML + PSD](maker/README.md) · [Demo](https://stasischen.github.io/live2d-studio/maker/demo.html) · [PSD2Live](https://github.com/tsunehimatoi/psd2live)
+
 **中文**　｜　[English](README.en.md)　｜　[日本語](README.ja.md)　｜　[한국어](README.ko.md)
 
 [操作全身角色](https://stasischen.github.io/live2d-studio/?lang=zh-Hant)　｜　[逐格比較手勢](https://stasischen.github.io/live2d-studio/hands.html)　｜　[圖文製作流程](https://github.com/stasischen/live2d-studio/tree/main/docs)　｜　[安裝 Skill](https://github.com/stasischen/live2d-studio/tree/main/skills/rig-2d-character)
@@ -32,7 +36,7 @@
 
 下載完整 repo 後在根目錄執行 `python3 -m http.server 8000 --bind 127.0.0.1`，開啟 [本機工作室](http://127.0.0.1:8000/)。使用開啟 WebGL 的桌面 Chrome。每個 HTML 約 12 MB，首次載入需等角色出現。
 
-這是已打包的瀏覽器展示版。角色資料、貼圖與示範音訊內嵌於頁面，沒有附角色製作工具或 Cubism 模型。手勢比較以桌面寬螢幕為主。
+這是已打包的瀏覽器展示版。角色資料、貼圖與示範音訊內嵌於頁面，另附獨立製作工具，不含 Cubism 模型。手勢比較以桌面寬螢幕為主。
 
 ## 拆件 PSD
 
