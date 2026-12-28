@@ -1,8 +1,12 @@
 # Live 2D Studio
 
-[Animate a picture in your browser](https://stasischen.github.io/live2d-studio/maker/)
+This Skill comes with tools and examples. Give an agent that can see images and run code a character image you have permission to use, along with this prompt.
 
-**[Create with AI](AGENTS.md)** · [PNG → HTML + PSD](maker/README.md) · [Demo](https://stasischen.github.io/live2d-studio/maker/demo.html) · [PSD2Live](https://github.com/tsunehimatoi/psd2live)
+> Read https://stasischen.github.io/live2d-studio/AGENTS.md and follow the workflow to separate parts, restore hidden areas and animate my chosen character. Lunni is only an example. Adapt the layers to the artwork, preserve the original, test playback and return an offline page and a layered PSD.
+
+**[See Lunni on the Lingourmet homepage](https://lingourmet.web.app/)** — Listen to her Korean greeting and try replying.
+
+**[Create with AI](AGENTS.md)** · [Maker tools](maker/README.md) · [Demo](https://stasischen.github.io/live2d-studio/maker/demo.html) · [PSD2Live](https://github.com/tsunehimatoi/psd2live)
 
 [中文](README.md)　｜　**English**　｜　[日本語](README.ja.md)　｜　[한국어](README.ko.md)
 
@@ -34,9 +38,9 @@ From cutting the original art into layers, patching hidden areas and rigging, to
 
 ## Run it locally
 
-Download the whole repo, run `python3 -m http.server 8000 --bind 127.0.0.1` in its root folder and open the [local studio](http://127.0.0.1:8000/). Use desktop Chrome with WebGL. Each HTML file is about 12 MB, so wait for the character to appear on first load.
+Download the whole repo, run `python3 -m http.server 8000 --bind 127.0.0.1` in its root folder and open the `http://127.0.0.1:8000/`. Use desktop Chrome with WebGL. Each HTML file is about 12 MB, so wait for the character to appear on first load.
 
-This is a packaged browser demo. The character data, textures and demo audio are embedded in the pages. A separate PNG Maker is included. Cubism models are not included. The gesture comparison works best on a wide desktop screen.
+This is a packaged browser demo. The character data, textures and demo audio are embedded in the pages. A separate Maker is included. Cubism models are not included. The gesture comparison works best on a wide desktop screen.
 
 ## Layered PSD
 

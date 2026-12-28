@@ -1,8 +1,12 @@
 # Live 2D 스튜디오
 
-[설치 없이 그림 움직이기](https://stasischen.github.io/live2d-studio/maker/)
+제작 도구와 예제가 포함된 Skill입니다. 이미지를 읽고 코드를 실행할 수 있는 에이전트에게 사용 권한이 있는 캐릭터 그림과 아래 지시문을 보내세요.
 
-**[AI로 만들기](AGENTS.md)** · [PNG → HTML + PSD](maker/README.md) · [Demo](https://stasischen.github.io/live2d-studio/maker/demo.html) · [PSD2Live](https://github.com/tsunehimatoi/psd2live)
+> https://stasischen.github.io/live2d-studio/AGENTS.md 를 읽고 선택한 캐릭터의 파츠를 나누고 가려진 부분을 채워 움직이게 해 주세요. 루니는 예시입니다. 원본을 보존하고 직접 재생한 다음 오프라인 웹페이지와 레이어가 있는 PSD를 전달해 주세요.
+
+**[활용 예시｜Lingourmet 홈페이지](https://lingourmet.web.app/)** — 루니의 한국어 인사에 답해 보세요.
+
+**[AI로 만들기](AGENTS.md)** · [제작 도구](maker/README.md) · [Demo](https://stasischen.github.io/live2d-studio/maker/demo.html) · [PSD2Live](https://github.com/tsunehimatoi/psd2live)
 
 [中文](README.md)　｜　[English](README.en.md)　｜　[日本語](README.ja.md)　｜　**한국어**
 
@@ -34,9 +38,9 @@
 
 ## 내 컴퓨터에서 실행하기
 
-저장소 전체를 내려받은 뒤 루트 폴더에서 `python3 -m http.server 8000 --bind 127.0.0.1`을 실행하고 [로컬 스튜디오](http://127.0.0.1:8000/)를 여세요. WebGL을 지원하는 데스크톱 Chrome을 사용하세요. HTML 파일 하나가 약 12MB라서 처음에는 캐릭터가 나타날 때까지 조금 기다려야 해요.
+저장소 전체를 내려받은 뒤 루트 폴더에서 `python3 -m http.server 8000 --bind 127.0.0.1`을 실행하고 `http://127.0.0.1:8000/`를 여세요. WebGL을 지원하는 데스크톱 Chrome을 사용하세요. HTML 파일 하나가 약 12MB라서 처음에는 캐릭터가 나타날 때까지 조금 기다려야 해요.
 
-브라우저용으로 묶은 데모 버전이에요. 캐릭터 데이터, 텍스처, 데모 음성은 페이지 안에 들어 있어요. PNG 제작 도구는 별도로 제공해요. Cubism 모델은 포함되어 있지 않아요. 제스처 비교는 넓은 데스크톱 화면에 맞춰져 있어요.
+브라우저용으로 묶은 데모 버전이에요. 캐릭터 데이터, 텍스처, 데모 음성은 페이지 안에 들어 있어요. 제작 도구는 별도로 제공해요. Cubism 모델은 포함되어 있지 않아요. 제스처 비교는 넓은 데스크톱 화면에 맞춰져 있어요.
 
 ## 파츠 분리 PSD
 

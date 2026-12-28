@@ -1,8 +1,12 @@
 # Live 2D スタジオ
 
-[インストール不要で絵を動かす](https://stasischen.github.io/live2d-studio/maker/)
+制作ツールと作例付きの Skill です。画像の読み取りとコード実行ができるエージェントに、使用許可のあるキャラクターの画像と次の指示を渡してください。
 
-**[AI と作る](AGENTS.md)** · [PNG → HTML + PSD](maker/README.md) · [Demo](https://stasischen.github.io/live2d-studio/maker/demo.html) · [PSD2Live](https://github.com/tsunehimatoi/psd2live)
+> https://stasischen.github.io/live2d-studio/AGENTS.md を読み、選んだキャラクターのパーツを分け、隠れた部分を描き足して動かしてください。ルニは作例です。原画を残し、再生を確認してから、オフラインで開けるページとレイヤー付き PSD を渡してください。
+
+**[活用例｜Lingourmet トップページ](https://lingourmet.web.app/)** — ルニの韓国語のあいさつに返事をしてみましょう。
+
+**[AI と作る](AGENTS.md)** · [制作ツール](maker/README.md) · [Demo](https://stasischen.github.io/live2d-studio/maker/demo.html) · [PSD2Live](https://github.com/tsunehimatoi/psd2live)
 
 [中文](README.md)　｜　[English](README.en.md)　｜　**日本語**　｜　[한국어](README.ko.md)
 
@@ -34,9 +38,9 @@
 
 ## ローカルで動かす
 
-リポジトリをまるごとダウンロードし、ルートで `python3 -m http.server 8000 --bind 127.0.0.1` を実行して [ローカルのスタジオ](http://127.0.0.1:8000/) を開きます。WebGL が使えるデスクトップ版 Chrome を使ってください。HTML は 1 ファイル約 12 MB なので、初回はキャラクターが表示されるまで少し待ちます。
+リポジトリをまるごとダウンロードし、ルートで `python3 -m http.server 8000 --bind 127.0.0.1` を実行して `http://127.0.0.1:8000/` を開きます。WebGL が使えるデスクトップ版 Chrome を使ってください。HTML は 1 ファイル約 12 MB なので、初回はキャラクターが表示されるまで少し待ちます。
 
-これはブラウザ向けにまとめたデモ版です。キャラクターデータ、テクスチャ、デモ音声はページに埋め込まれています。PNG 制作ツールは別に付属します。Cubism モデルは含まれていません。ジェスチャー比較は横幅の広いデスクトップ画面向けです。
+これはブラウザ向けにまとめたデモ版です。キャラクターデータ、テクスチャ、デモ音声はページに埋め込まれています。制作ツールは別に付属します。Cubism モデルは含まれていません。ジェスチャー比較は横幅の広いデスクトップ画面向けです。
 
 ## パーツ分け PSD
 
