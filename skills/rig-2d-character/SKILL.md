@@ -5,7 +5,7 @@ description: 將自有角色原畫規劃為可動 2D 紙娃娃，從生圖規格
 
 # 2D 角色拆件與綁定
 
-先讀[可執行起步指南](https://github.com/stasischen/live2d-studio/blob/main/AGENTS.md)。單張 PNG 可整體擺動，分層 PNG 可分開轉動。[工具及 PSD2Live 匯出指令](https://github.com/stasischen/live2d-studio/tree/main/maker)可獨立下載。
+先讀[可執行起步指南](https://github.com/stasischen/live2d-studio/blob/main/AGENTS.md)。請使用者選一張有權使用的角色圖，再依動作描出輪廓、補底和分層。露妮只示範方法，請依新角色調整。需要轉檔時由 Agent 另存副本。[工具及 PSD2Live 匯出指令](https://github.com/stasischen/live2d-studio/tree/main/maker)可獨立下載。
 
 先確認手上有原畫、分層檔或可播放模型，從已有成果開始。指定風格、服裝或已有角色時，以使用者核定的原畫為準。使用能改動該模型的本機工具，保留可回復的上一版。缺少某個角度的補件時，先處理其他獨立部位。
 

@@ -1,8 +1,12 @@
 # Live 2D 工作室
 
-[選圖試動，免安裝](https://stasischen.github.io/live2d-studio/maker/)
+這套 Skill 附製作工具和範例。挑一張有權使用的角色圖，連同下面這段話交給能讀圖、跑程式的 AI Agent。
 
-**[讓 AI 幫你製作](AGENTS.md)** · [PNG → HTML + PSD](maker/README.md) · [Demo](https://stasischen.github.io/live2d-studio/maker/demo.html) · [PSD2Live](https://github.com/tsunehimatoi/psd2live)
+> 請讀 https://stasischen.github.io/live2d-studio/AGENTS.md 並按流程為我選的角色拆件、補底、製作動態。露妮只示範做法，請依角色外形分層。保留原圖，實測後交付離線網頁和分層 PSD。
+
+**[成果示範｜Lingourmet 首頁](https://lingourmet.web.app/)** — 看露妮用韓文打招呼，點「回她一聲」試試互動。
+
+**[讓 AI 幫你製作](AGENTS.md)** · [製作工具](maker/README.md) · [Demo](https://stasischen.github.io/live2d-studio/maker/demo.html) · [PSD2Live](https://github.com/tsunehimatoi/psd2live)
 
 **中文**　｜　[English](README.en.md)　｜　[日本語](README.ja.md)　｜　[한국어](README.ko.md)
 
@@ -34,7 +38,7 @@
 
 ## 本機執行
 
-下載完整 repo 後在根目錄執行 `python3 -m http.server 8000 --bind 127.0.0.1`，開啟 [本機工作室](http://127.0.0.1:8000/)。使用開啟 WebGL 的桌面 Chrome。每個 HTML 約 12 MB，首次載入需等角色出現。
+下載完整 repo 後在根目錄執行 `python3 -m http.server 8000 --bind 127.0.0.1`，開啟 `http://127.0.0.1:8000/`。使用開啟 WebGL 的桌面 Chrome。每個 HTML 約 12 MB，首次載入需等角色出現。
 
 這是已打包的瀏覽器展示版。角色資料、貼圖與示範音訊內嵌於頁面，另附獨立製作工具，不含 Cubism 模型。手勢比較以桌面寬螢幕為主。
 

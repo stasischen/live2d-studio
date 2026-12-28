@@ -3,13 +3,17 @@ const fs = require('node:fs')
 const path = require('node:path')
 const {createCanvas, Image, Path2D} = require('@napi-rs/canvas')
 const [source, spec, out] = process.argv.slice(2)
-if (!out) throw Error('node cut.cjs source.png cuts.json new-directory')
+if (!out) throw Error('node cut.cjs <image> cuts.json new-directory')
 const cuts = JSON.parse(fs.readFileSync(spec,'utf8'))
 if (!Array.isArray(cuts) || !cuts.length || cuts.length>64) throw Error('Expected 1–64 cuts')
 const image = new Image()
 const bytes = fs.readFileSync(source)
-if (!bytes.subarray(0,8).equals(Buffer.from('89504e470d0a1a0a','hex'))) throw Error('Expected PNG')
+const png = bytes.subarray(0,8).toString('hex')==='89504e470d0a1a0a'
+const jpeg = bytes.subarray(0,3).toString('hex')==='ffd8ff'
+const webp = bytes.toString('latin1',0,4)==='RIFF' && bytes.toString('latin1',8,12)==='WEBP'
+if (!png && !jpeg && !webp) throw Error('Convert a copy to PNG, JPEG or WebP first')
 image.src = bytes
+if (!image.width || !image.height) throw Error('Cannot decode the source image')
 const canvas = createCanvas(image.width,image.height)
 const ctx = canvas.getContext('2d')
 fs.mkdirSync(out)

@@ -38,32 +38,21 @@ header #make,#guide #copyPrompt{border:none;color:white;background:#68418c;paddi
 #request{padding:14px;background:#f5f1fa;border-radius:14px;overflow-wrap:anywhere;user-select:all;margin-bottom:12px}
 #guide .links{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
 #guide a{color:#69408a}
-#quick{background:#fff;color:#68418c;padding:7px 12px;border:1px solid #dac4e7;border-radius:18px;text-decoration:none;font-weight:600;font-size:14px}
 </style><main><header><h1><b>✦ 露妮</b>　Live 2D 工作室</h1>
 <a class="code" href="https://github.com/stasischen/live2d-studio">GitHub ↗</a>
-<a id="quick" href="maker/index.html">選圖試動</a>
 <button id="make" type="button">讓 AI 幫你製作</button>
 <dialog id="guide">
 <form method="dialog"><button aria-label="Close">×</button></form>
 <h2>讓 AI 幫你製作</h2>
-<p>複製下方指令，和你的 PNG 一起交給 Agent。單張圖可以整體擺動，分層圖可以分別轉動。</p>
-<div id="request" tabindex="0">請讀 <span id="guideUrl">https://stasischen.github.io/live2d-studio/AGENTS.md</span> ，用我附的 PNG 先描輪廓拆件，再製作有基本動態的角色網頁和分層 PSD。請實際執行、測試並交付檔案，保留原圖。</div>
+<p>選一張角色圖，把指令和圖片一起交給能讀圖、執行程式的 Agent。再告訴它你想要的動作。</p>
+<div id="request" tabindex="0">請讀 <span id="guideUrl">https://stasischen.github.io/live2d-studio/AGENTS.md</span> 。請依照指南為我選的角色拆件、補底、製作動態。露妮只示範做法，請按角色的外形和動作分層。保留原圖，需要時轉存副本。請實際播放測試，交付離線網頁和分層 PSD。</div>
 <button id="copyPrompt">複製指令</button> <span role="status" id="copied"></span>
 <div class="links">
-<a href="maker/demo.html">操作範例</a>
-<a href="AGENTS.md">Agent 指南</a>
+<a href="docs/layers.html">拆件圖解</a>
 <a href="https://github.com/stasischen/live2d-studio/tree/main/skills/rig-2d-character">安裝 Skill</a>
-<a href="https://github.com/stasischen/live2d-studio/tree/main/maker">製作工具</a>
-<a href="https://github.com/stasischen/live2d-studio/tree/main/docs">圖文教學</a>
-<a href="https://github.com/stasischen/live2d-studio/blob/main/psd/lunni.psd">露妮 PSD</a>
-<a href="https://github.com/stasischen/live2d-studio">GitHub ↗</a>
-<a href="https://github.com/tsunehimatoi/psd2live">PSD2Live ↗</a>
 </div></dialog>
 <script>
 ;(()=>{
- document.getElementById('quick').addEventListener('click',e=>{
-  e.currentTarget.href='maker/index.html?lang='+encodeURIComponent(document.documentElement.lang)
- })
  const dialog=document.getElementById('guide'), status=document.getElementById('copied')
  document.getElementById('make').onclick=()=>{status.textContent='';dialog.showModal()}
  document.getElementById('copyPrompt').onclick=async()=>{
@@ -73,7 +62,7 @@ header #make,#guide #copyPrompt{border:none;color:white;background:#68418c;paddi
  }
 })()
 </script>
-<button id="bothHeart">♡ 雙手比心</button><button id="bothDown">自然垂手</button><button id="steps">左右踏步</button><button id="closet">造型</button><button id="wave">揮手</button><button id="tour">輪播表情</button><button id="act">播放試鏡</button><button id="reset">回正</button></header>
+<button id="bothHeart">♡ 雙手比心</button><button id="bothDown">自然垂手</button><button id="steps">左右踏步</button><button id="wave">揮手</button><button id="tour">輪播表情</button><button id="act">播放試鏡</button><button id="reset">回正</button></header>
 <section><article><div id="spark"></div><canvas id="stage"></canvas><canvas id="fx" style="pointer-events:none"></canvas><div id="msg">露妮載入中…</div><button id="zoom">上半身</button></article>
 <aside><nav id="tabs" aria-label="控制面板"><button>造型</button><button>手勢</button><button>腳步</button><button>表情</button><button>動態</button><button>聲音</button></nav><div class="pane" ><h2 id="looks">露妮造型</h2><select hidden id="dress" aria-label="衣裝"><option value="day">月光奶油</option></select><div id="swatches"></div><h2>耳型</h2><div class="bar"><select id="ears" aria-label="耳型"><option value="rabbit">長兔耳</option><option value="cat">絨毛貓耳</option></select><button id="ear">動耳朵</button></div><div class="bar"><button id="saveLook">儲存搭配</button><button id="loadLook">套用搭配</button></div><small id="saved" role="status"></small><h2>背景</h2><nav id="bg"></nav></div><div class="pane" hidden><div class="bar"><select id="armSide" aria-label="控制手臂"><option value="L">畫面左手</option><option value="R">畫面右手</option></select><label><input type="checkbox" id="palm"> 全開</label><button id="neutral">手臂回正</button></div><div class="bar"><button id="repeatHand">循環開合</button><button id="handZoom">手部特寫</button><label><input type="checkbox" id="bones"> 顯示骨架</label></div><div id="special"></div><div id="signs"></div>
 <label>手掌開合　<output id="opening"></output><input type="range" id="openness" min="0" max="100" value="0"></label>
@@ -135,18 +124,12 @@ const T={
  "確認收指的長度與層次": ["Check finger length and overlap.", "曲げた指の長さと重なりを確認。", "접힌 손가락 길이와 겹침을 확인하세요."],
  "確認手指包覆麥克風的位置": ["Check the grip around the microphone.", "マイクを握る指の位置を確認。", "마이크를 잡는 손가락의 위치를 확인하세요."]
 ,
- "選圖試動":["Animate an image","絵を動かす","그림 움직이기"],
  "讓 AI 幫你製作":["Create with AI", "AI と作る", "AI로 만들기"],
- "複製下方指令，和你的 PNG 一起交給 Agent。單張圖可以整體擺動，分層圖可以分別轉動。":["Send this prompt and your PNG to an agent. A single image swings as one piece. Layers can rotate separately.", "この指示と PNG をエージェントに渡します。1 枚の絵は全体が揺れ、レイヤーは個別に回転できます。", "아래 지시문과 PNG를 에이전트에 보내세요. 한 장이면 전체가 움직이고 레이어는 따로 회전해요."],
+ "選一張角色圖，把指令和圖片一起交給能讀圖、執行程式的 Agent。再告訴它你想要的動作。":["Choose a character image. Send it with this prompt to an agent that can view images and run code. Describe the motion you want.", "好きなキャラクターの画像を選び、画像を読み取ってコードを実行できるエージェントに、この指示と一緒に渡します。希望の動きも伝えましょう。", "원하는 캐릭터 그림을 고르세요. 그림을 보고 코드를 실행할 수 있는 에이전트에게 그림과 아래 지시문을 보내고 원하는 동작을 알려 주세요."],
  "請讀":["Read", "参照", "참조"],
- "，用我附的 PNG 先描輪廓拆件，再製作有基本動態的角色網頁和分層 PSD。請實際執行、測試並交付檔案，保留原圖。":["and use my attached PNG to trace and separate the parts, then build an animated character page and layered PSD. Run it, test it and return both files. Preserve the original.", "を読み、添付 PNG の輪郭をなぞってパーツを分け、動くキャラクターのページとレイヤー付き PSD を作成してください。実行と動作確認をして両方を渡し、原画は残してください。", "를 읽고 첨부한 PNG의 윤곽을 따라 파츠를 나누고 움직이는 캐릭터 페이지와 레이어가 있는 PSD를 만들어 주세요. 실행과 테스트 후 두 파일을 전달하고 원본을 보존해 주세요."],
+ "。請依照指南為我選的角色拆件、補底、製作動態。露妮只示範做法，請按角色的外形和動作分層。保留原圖，需要時轉存副本。請實際播放測試，交付離線網頁和分層 PSD。":["and follow the guide to separate the parts of my chosen character, restore hidden areas and animate it. Lunni is only an example. Trace layers to fit the character and desired motion. Keep the original and convert a copy if needed. Test playback and deliver an offline web page and layered PSD.", "を読み、選んだキャラクターのパーツを分け、隠れた部分を描き足して動かしてください。ルニは作例です。キャラクターの形と動きに合わせてレイヤーを分けてください。変換する場合は原画のコピーを使い、再生を確認して、オフラインで開けるページとレイヤー付き PSD を渡してください。", "를 읽고 선택한 캐릭터의 파츠를 나누고 가려진 부분을 채워 움직이게 해 주세요. 루니는 예시입니다. 캐릭터의 생김새와 동작에 맞춰 레이어를 나누고 필요하면 원본의 복사본을 변환하세요. 직접 재생해 보고 오프라인 웹페이지와 레이어가 있는 PSD를 전달해 주세요."],
  "複製指令":["Copy prompt", "指示をコピー", "지시문 복사"],
- "操作範例":["Try the demo", "作例を試す", "예제 체험"],
- "Agent 指南":["Agent guide", "エージェントガイド", "에이전트 가이드"],
  "安裝 Skill":["Install Skill", "Skill を導入", "Skill 설치"],
- "製作工具":["Maker tools", "制作ツール", "제작 도구"],
- "圖文教學":["Tutorials", "図解ガイド", "제작 가이드"],
- "露妮 PSD":["Lunni PSD", "ルニ PSD", "루니 PSD"],
  "已複製":["Copied", "コピーしました", "복사 완료"],
  "請手動複製":["Copy manually", "手動でコピー", "직접 복사하세요"],
 
@@ -1428,7 +1411,6 @@ function showPane(i){
  Array.from($('tabs').children).forEach((b,j)=>{b.classList.toggle('on',j===i);b.setAttribute('aria-pressed',String(j===i))})
 }
 Array.from($('tabs').children).forEach((b,i)=>b.onclick=()=>showPane(i))
-$('closet').onclick=()=>showPane(0)
 function syncDress(){
  Array.from($('swatches').children).forEach((b,i)=>{b.classList.toggle('on',dress.selectedIndex===i);b.setAttribute('aria-pressed',String(dress.selectedIndex===i))})
 }
