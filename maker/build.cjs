@@ -4,9 +4,8 @@ const path = require('node:path')
 const { PNG } = require('pngjs')
 const psd = require('ag-psd')
 const [input, output] = process.argv.slice(2)
-if (!input || !output) throw Error('node build.cjs <character.png|rig.json> <new-directory>')
-const single = /\.png$/i.test(input)
-const rig = single ? [{file:path.basename(input), swing:8}] : JSON.parse(fs.readFileSync(input,'utf8'))
+if (!input || !output || !/\.json$/i.test(input)) throw Error('node build.cjs <rig.json> <new-directory>')
+const rig = JSON.parse(fs.readFileSync(input,'utf8'))
 if (!Array.isArray(rig) || !rig.length || rig.length > 64) throw Error('Expected 1–64 layers')
 let width, height
 const layers = rig.map(({file, pivot=[.5,.8], swing=0, eye, breath=false},i)=>{

@@ -22,7 +22,7 @@ Open example-out/index.html and check the robot’s arm with the slider. Continu
 
 ## Make separate parts from a character drawing
 
-For a character request, use this workflow after the robot smoke test. A one-layer preview alone does not complete it. Inspect the original at native resolution. If you cannot inspect it, report the missing capability. Keep the original intact.
+For a character request, use this workflow after the robot smoke test. Inspect the original at native resolution. If you cannot inspect it, report the missing capability. Keep the original intact.
 
 1. Follow [Lunni’s 49 illustrated steps](https://stasischen.github.io/live2d-studio/docs/layers.html) as a reference. Original → trace → hair → face base → eyes → mouth → restore hidden areas → chest accessories → seams → arms → skirt → legs. Read [cutting](docs/cutting.md) and [rigging](docs/rigging.md). Use the new drawing’s contours and joints. Omit absent parts and keep stationary details together.
 2. Trace the visible parts as SVG paths in source pixels. Prepare cuts.json using [the trace format](maker/README.md). For a blink, remove the eyes from the face, restore skin and make open and closed layers. For a wave, overlap the elbow and rotate forearm and hand around the same point. Move the upper body and its attachments together for breathing. Use only motions the art supports.
@@ -55,4 +55,4 @@ node build.cjs example/rig.json example-out
 
 ## 中文
 
-讓使用者選一張角色圖，露妮只作示範。需要轉檔時請在本機另存副本。執行上方命令，換成實際路徑。先試範例再做自己的圖。請交付能離線打開的網頁和 PSD，實測滑桿、播放、暫停、回正，說明限制。單張原畫要先由 Agent 依[露妮圖解](docs/layers.html)辨認輪廓、描出遮罩，再用 cut.cjs 拆件。直接用 build.cjs 只會整體擺動。先讀[拆件實作](docs/cutting.md)和[製作工具](maker/README.md)，完成補底後再綁定。不要把私人原畫提交到公開庫。
+讓使用者選一張角色圖，露妮只作示範。需要轉檔時請在本機另存副本。執行上方命令，換成實際路徑。先試範例再做自己的圖。請交付能離線打開的網頁和 PSD，實測滑桿、播放、暫停、回正，說明限制。單張原畫要先由 Agent 依[露妮圖解](docs/layers.html)辨認輪廓、描出遮罩，再用 cut.cjs 拆件。再將分層設定交給 build.cjs。先讀[拆件實作](docs/cutting.md)和[製作工具](maker/README.md)，完成補底後再綁定。不要把私人原畫提交到公開庫。
