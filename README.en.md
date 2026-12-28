@@ -1,5 +1,7 @@
 # Live 2D Studio
 
+[Animate a picture in your browser](https://stasischen.github.io/live2d-studio/maker/)
+
 **[Create with AI](AGENTS.md)** · [PNG → HTML + PSD](maker/README.md) · [Demo](https://stasischen.github.io/live2d-studio/maker/demo.html) · [PSD2Live](https://github.com/tsunehimatoi/psd2live)
 
 [中文](README.md)　｜　**English**　｜　[日本語](README.ja.md)　｜　[한국어](README.ko.md)

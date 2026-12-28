@@ -1,5 +1,7 @@
 # Live 2D スタジオ
 
+[インストール不要で絵を動かす](https://stasischen.github.io/live2d-studio/maker/)
+
 **[AI と作る](AGENTS.md)** · [PNG → HTML + PSD](maker/README.md) · [Demo](https://stasischen.github.io/live2d-studio/maker/demo.html) · [PSD2Live](https://github.com/tsunehimatoi/psd2live)
 
 [中文](README.md)　｜　[English](README.en.md)　｜　**日本語**　｜　[한국어](README.ko.md)

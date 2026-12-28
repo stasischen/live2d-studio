@@ -1,5 +1,7 @@
 # Live 2D 工作室
 
+[選圖試動，免安裝](https://stasischen.github.io/live2d-studio/maker/)
+
 **[讓 AI 幫你製作](AGENTS.md)** · [PNG → HTML + PSD](maker/README.md) · [Demo](https://stasischen.github.io/live2d-studio/maker/demo.html) · [PSD2Live](https://github.com/tsunehimatoi/psd2live)
 
 **中文**　｜　[English](README.en.md)　｜　[日本語](README.ja.md)　｜　[한국어](README.ko.md)

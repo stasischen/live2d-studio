@@ -38,8 +38,10 @@ header #make,#guide #copyPrompt{border:none;color:white;background:#68418c;paddi
 #request{padding:14px;background:#f5f1fa;border-radius:14px;overflow-wrap:anywhere;user-select:all;margin-bottom:12px}
 #guide .links{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
 #guide a{color:#69408a}
+#quick{background:#fff;color:#68418c;padding:7px 12px;border:1px solid #dac4e7;border-radius:18px;text-decoration:none;font-weight:600;font-size:14px}
 </style><main><header><h1><b>✦ 露妮</b>　Live 2D 工作室</h1>
 <a class="code" href="https://github.com/stasischen/live2d-studio">GitHub ↗</a>
+<a id="quick" href="maker/index.html">選圖試動</a>
 <button id="make" type="button">讓 AI 幫你製作</button>
 <dialog id="guide">
 <form method="dialog"><button aria-label="Close">×</button></form>
@@ -59,8 +61,9 @@ header #make,#guide #copyPrompt{border:none;color:white;background:#68418c;paddi
 </div></dialog>
 <script>
 ;(()=>{
- if(['http:','https:'].includes(location.protocol))
-  document.getElementById('guideUrl').textContent=new URL('AGENTS.md',location.href).href
+ document.getElementById('quick').addEventListener('click',e=>{
+  e.currentTarget.href='maker/index.html?lang='+encodeURIComponent(document.documentElement.lang)
+ })
  const dialog=document.getElementById('guide'), status=document.getElementById('copied')
  document.getElementById('make').onclick=()=>{status.textContent='';dialog.showModal()}
  document.getElementById('copyPrompt').onclick=async()=>{
@@ -96,6 +99,7 @@ header #make,#guide #copyPrompt{border:none;color:white;background:#68418c;paddi
 const LANGS=[['zh-Hant','中文'],['en','English'],['ja','日本語'],['ko','한국어']]
 // 中文: [English, 日本語, 한국어]
 const T={
+ "選圖試動":["Animate an image","絵を動かす","그림 움직이기"],
  "讓 AI 幫你製作":["Create with AI", "AI と作る", "AI로 만들기"],
  "複製下方指令，和你的 PNG 一起交給 Agent。單張圖可以整體擺動，分層圖可以分別轉動。":["Send this prompt and your PNG to an agent. A single image swings as one piece. Layers can rotate separately.", "この指示と PNG をエージェントに渡します。1 枚の絵は全体が揺れ、レイヤーは個別に回転できます。", "아래 지시문과 PNG를 에이전트에 보내세요. 한 장이면 전체가 움직이고 레이어는 따로 회전해요."],
  "請讀":["Read", "参照", "참조"],

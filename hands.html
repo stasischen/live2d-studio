@@ -42,6 +42,7 @@ header #make,#guide #copyPrompt{border:none;color:white;background:#68418c;paddi
 #request{padding:14px;background:#f5f1fa;border-radius:14px;overflow-wrap:anywhere;user-select:all;margin-bottom:12px}
 #guide .links{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
 #guide a{color:#69408a}
+#quick{background:#fff;color:#68418c;padding:7px 12px;border:1px solid #dac4e7;border-radius:18px;text-decoration:none;font-weight:600;font-size:14px}
 </style><main><header><h1><b>✦ 露妮</b>　Live 2D 工作室</h1>
 <button id="bothHeart">♡ 雙手比心</button><button id="bothDown">自然垂手</button><button id="steps">左右踏步</button><button id="closet">造型</button><button id="wave">揮手</button><button id="tour">輪播表情</button><button id="act">播放試鏡</button><button id="reset">回正</button></header>
 <section><article><div id="spark"></div><canvas id="stage"></canvas><canvas id="fx" style="pointer-events:none"></canvas><div id="msg">露妮載入中…</div><button id="zoom">上半身</button></article>
@@ -125,6 +126,7 @@ main section,main article,#stage{width:100%!important;height:100%!important;disp
 <div id="ab">
 <div class="abrow"><div class="brand"><span class="mark"><svg viewBox="0 0 24 24" style="width:28px;height:28px"><path d="M20 14A9 9 0 0 1 10 3a9 9 0 1 0 10 11Z"/><path d="M18 2v7m-3.5-3.5h7M14 10v3m-1.5-1.5h3"/></svg></span><div><small><a style="color:inherit" href="index.html">← 露妮全身操作</a></small><strong>Live 2D 工作室</strong></div></div>
 <a class="code" href="https://github.com/stasischen/live2d-studio">GitHub ↗</a>
+<a id="quick" href="maker/index.html">選圖試動</a>
 <button id="make" type="button">讓 AI 幫你製作</button>
 <dialog id="guide">
 <form method="dialog"><button aria-label="Close">×</button></form>
@@ -144,8 +146,9 @@ main section,main article,#stage{width:100%!important;height:100%!important;disp
 </div></dialog>
 <script>
 ;(()=>{
- if(['http:','https:'].includes(location.protocol))
-  document.getElementById('guideUrl').textContent=new URL('AGENTS.md',location.href).href
+ document.getElementById('quick').addEventListener('click',e=>{
+  e.currentTarget.href='maker/index.html?lang='+encodeURIComponent(document.documentElement.lang)
+ })
  const dialog=document.getElementById('guide'), status=document.getElementById('copied')
  document.getElementById('make').onclick=()=>{status.textContent='';dialog.showModal()}
  document.getElementById('copyPrompt').onclick=async()=>{
