@@ -1,5 +1,7 @@
 # rig-2d-character
 
+先讀[可執行起步指南](https://github.com/stasischen/live2d-studio/blob/main/AGENTS.md)。單張 PNG 可整體擺動，分層 PNG 可分開轉動。[工具及 PSD2Live 匯出指令](https://github.com/stasischen/live2d-studio/tree/main/maker)可獨立下載。
+
 一套繁體中文的 Codex Skill，協助規劃分層、綁定與動畫細修。可從單張原畫、分層檔或已能操作的模型開始。需要實際繪製或匯出時，請準備相應工具及有權使用的角色檔。
 
 [試玩露妮](https://stasischen.github.io/live2d-studio/) · [閱讀圖文流程](https://github.com/stasischen/live2d-studio/tree/main/docs) · [查看 Skill](SKILL.md)

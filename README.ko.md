@@ -1,5 +1,7 @@
 # Live 2D 스튜디오
 
+**[AI로 만들기](AGENTS.md)** · [PNG → HTML + PSD](maker/README.md) · [Demo](https://stasischen.github.io/live2d-studio/maker/demo.html) · [PSD2Live](https://github.com/tsunehimatoi/psd2live)
+
 [中文](README.md)　｜　[English](README.en.md)　｜　[日本語](README.ja.md)　｜　**한국어**
 
 [전신 캐릭터 움직여 보기](https://stasischen.github.io/live2d-studio/?lang=ko)　｜　[제스처 한 프레임씩 비교](https://stasischen.github.io/live2d-studio/hands.html)　｜　[그림으로 보는 제작 과정](https://github.com/stasischen/live2d-studio/tree/main/docs)　｜　[Skill 설치](https://github.com/stasischen/live2d-studio/tree/main/skills/rig-2d-character)
@@ -32,7 +34,7 @@
 
 저장소 전체를 내려받은 뒤 루트 폴더에서 `python3 -m http.server 8000 --bind 127.0.0.1`을 실행하고 [로컬 스튜디오](http://127.0.0.1:8000/)를 여세요. WebGL을 지원하는 데스크톱 Chrome을 사용하세요. HTML 파일 하나가 약 12MB라서 처음에는 캐릭터가 나타날 때까지 조금 기다려야 해요.
 
-브라우저용으로 묶은 데모 버전이에요. 캐릭터 데이터, 텍스처, 데모 음성은 페이지 안에 들어 있어요. 캐릭터 제작 도구와 Cubism 모델은 포함되어 있지 않아요. 제스처 비교는 넓은 데스크톱 화면에 맞춰져 있어요.
+브라우저용으로 묶은 데모 버전이에요. 캐릭터 데이터, 텍스처, 데모 음성은 페이지 안에 들어 있어요. PNG 제작 도구는 별도로 제공해요. Cubism 모델은 포함되어 있지 않아요. 제스처 비교는 넓은 데스크톱 화면에 맞춰져 있어요.
 
 ## 파츠 분리 PSD
 

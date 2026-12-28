@@ -29,7 +29,46 @@ main{height:100dvh;display:flex;flex-direction:column;padding-bottom:12px}sectio
 #special button,#signs button{padding:6px 2px}#saved{display:block}
 @media(max-height:760px),(max-width:1090px){header{gap:5px;padding:8px 0}header button{padding:6px;font-size:13px}h1{font-size:17px}aside{padding:10px}#tabs{margin-bottom:6px}.pane label:has(input[type=range]){min-height:28px}.bar,details,#signs{margin:5px 0}.pane button,select{padding:5px 8px}#swatches button{padding:6px 7px}h2{margin:8px 0 6px}}
 @media(max-width:780px){main{height:auto}section{display:block}article{height:44dvh;min-height:200px}aside{height:auto;margin-top:6px}#tabs{position:sticky;top:44dvh;z-index:2}aside{overflow:visible}header{gap:4px}header h1{width:100%}.pane{overflow:visible}}
-</style><main><header><h1><b>✦ 露妮</b>　Live 2D 工作室</h1><button id="bothHeart">♡ 雙手比心</button><button id="bothDown">自然垂手</button><button id="steps">左右踏步</button><button id="closet">造型</button><button id="wave">揮手</button><button id="tour">輪播表情</button><button id="act">播放試鏡</button><button id="reset">回正</button></header>
+header .code{color:#624176;font-weight:600;font-size:14px;text-decoration:none;padding:6px}
+header #make,#guide #copyPrompt{border:none;color:white;background:#68418c;padding:9px 15px;border-radius:18px;font-weight:600}
+#guide{width:min(94vw,480px);border:0;padding:24px;color:#403752;border-radius:24px;line-height:1.55}
+#guide::backdrop{background:#26164080}
+#guide form{float:right}
+#guide h2{font-size:21px;margin:4px 0}
+#request{padding:14px;background:#f5f1fa;border-radius:14px;overflow-wrap:anywhere;user-select:all;margin-bottom:12px}
+#guide .links{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+#guide a{color:#69408a}
+</style><main><header><h1><b>✦ 露妮</b>　Live 2D 工作室</h1>
+<a class="code" href="https://github.com/stasischen/live2d-studio">GitHub ↗</a>
+<button id="make" type="button">讓 AI 幫你製作</button>
+<dialog id="guide">
+<form method="dialog"><button aria-label="Close">×</button></form>
+<h2>讓 AI 幫你製作</h2>
+<p>複製下方指令，和你的 PNG 一起交給 Agent。單張圖可以整體擺動，分層圖可以分別轉動。</p>
+<div id="request" tabindex="0">請讀 https://github.com/stasischen/live2d-studio/blob/main/AGENTS.md ，用我附的 PNG 製作可操作的角色網頁和 PSD。請實際執行、測試並交付檔案，保留原圖。</div>
+<button id="copyPrompt">複製指令</button> <span role="status" id="copied"></span>
+<div class="links">
+<a href="maker/demo.html">操作範例</a>
+<a href="AGENTS.md">Agent 指南</a>
+<a href="https://github.com/stasischen/live2d-studio/tree/main/skills/rig-2d-character">安裝 Skill</a>
+<a href="https://github.com/stasischen/live2d-studio/tree/main/maker">製作工具</a>
+<a href="https://github.com/stasischen/live2d-studio/tree/main/docs">圖文教學</a>
+<a href="https://github.com/stasischen/live2d-studio/blob/main/psd/lunni.psd">露妮 PSD</a>
+<a href="https://github.com/stasischen/live2d-studio">GitHub ↗</a>
+<a href="https://github.com/tsunehimatoi/psd2live">PSD2Live ↗</a>
+</div></dialog>
+<script>
+;(()=>{
+ const dialog=document.getElementById('guide'), status=document.getElementById('copied')
+ document.getElementById('make').onclick=()=>{status.textContent='';dialog.showModal()}
+ document.getElementById('copyPrompt').onclick=async()=>{
+  const node=document.getElementById('request')
+  try{await navigator.clipboard.writeText(node.textContent);status.textContent='已複製'}
+  catch{window.getSelection().selectAllChildren(node);status.textContent='請手動複製'}
+ }
+})()
+</script>
+<button id="bothHeart">♡ 雙手比心</button><button id="bothDown">自然垂手</button><button id="steps">左右踏步</button><button id="closet">造型</button><button id="wave">揮手</button><button id="tour">輪播表情</button><button id="act">播放試鏡</button><button id="reset">回正</button></header>
 <section><article><div id="spark"></div><canvas id="stage"></canvas><canvas id="fx" style="pointer-events:none"></canvas><div id="msg">露妮載入中…</div><button id="zoom">上半身</button></article>
 <aside><nav id="tabs" aria-label="控制面板"><button>造型</button><button>手勢</button><button>腳步</button><button>表情</button><button>動態</button><button>聲音</button></nav><div class="pane" ><h2 id="looks">露妮造型</h2><select hidden id="dress" aria-label="衣裝"><option value="day">月光奶油</option></select><div id="swatches"></div><h2>耳型</h2><div class="bar"><select id="ears" aria-label="耳型"><option value="rabbit">長兔耳</option><option value="cat">絨毛貓耳</option></select><button id="ear">動耳朵</button></div><div class="bar"><button id="saveLook">儲存搭配</button><button id="loadLook">套用搭配</button></div><small id="saved" role="status"></small><h2>背景</h2><nav id="bg"></nav></div><div class="pane" hidden><div class="bar"><select id="armSide" aria-label="控制手臂"><option value="L">畫面左手</option><option value="R">畫面右手</option></select><label><input type="checkbox" id="palm"> 全開</label><button id="neutral">手臂回正</button></div><div class="bar"><button id="repeatHand">循環開合</button><button id="handZoom">手部特寫</button><label><input type="checkbox" id="bones"> 顯示骨架</label></div><div id="special"></div><div id="signs"></div>
 <label>手掌開合　<output id="opening"></output><input type="range" id="openness" min="0" max="100" value="0"></label>
@@ -55,6 +94,19 @@ main{height:100dvh;display:flex;flex-direction:column;padding-bottom:12px}sectio
 const LANGS=[['zh-Hant','中文'],['en','English'],['ja','日本語'],['ko','한국어']]
 // 中文: [English, 日本語, 한국어]
 const T={
+ "讓 AI 幫你製作":["Create with AI", "AI と作る", "AI로 만들기"],
+ "複製下方指令，和你的 PNG 一起交給 Agent。單張圖可以整體擺動，分層圖可以分別轉動。":["Send this prompt and your PNG to an agent. A single image swings as one piece. Layers can rotate separately.", "この指示と PNG をエージェントに渡します。1 枚の絵は全体が揺れ、レイヤーは個別に回転できます。", "아래 지시문과 PNG를 에이전트에 보내세요. 한 장이면 전체가 움직이고 레이어는 따로 회전해요."],
+ "請讀 https://github.com/stasischen/live2d-studio/blob/main/AGENTS.md ，用我附的 PNG 製作可操作的角色網頁和 PSD。請實際執行、測試並交付檔案，保留原圖。":["Read https://github.com/stasischen/live2d-studio/blob/main/AGENTS.md and use my attached PNG to build an interactive character page and PSD. Run it, test it and return both files. Preserve the original.", "https://github.com/stasischen/live2d-studio/blob/main/AGENTS.md を読み、添付 PNG から操作できるキャラクターのページと PSD を作成してください。実行と動作確認をして両方を渡し、原画は残してください。", "https://github.com/stasischen/live2d-studio/blob/main/AGENTS.md 를 읽고 첨부한 PNG로 조작 가능한 캐릭터 페이지와 PSD를 만들어 주세요. 실행과 테스트 후 두 파일을 전달하고 원본을 보존해 주세요."],
+ "複製指令":["Copy prompt", "指示をコピー", "지시문 복사"],
+ "操作範例":["Try the demo", "作例を試す", "예제 체험"],
+ "Agent 指南":["Agent guide", "エージェントガイド", "에이전트 가이드"],
+ "安裝 Skill":["Install Skill", "Skill を導入", "Skill 설치"],
+ "製作工具":["Maker tools", "制作ツール", "제작 도구"],
+ "圖文教學":["Tutorials", "図解ガイド", "제작 가이드"],
+ "露妮 PSD":["Lunni PSD", "ルニ PSD", "루니 PSD"],
+ "已複製":["Copied", "コピーしました", "복사 완료"],
+ "請手動複製":["Copy manually", "手動でコピー", "직접 복사하세요"],
+
  'Live 2D 工作室':['Live 2D Studio','Live 2D スタジオ','Live 2D 스튜디오'],
  'Live 2D 工作室｜全身與手勢':['Live 2D Studio | Full Body & Gestures','Live 2D スタジオ｜全身とジェスチャー','Live 2D 스튜디오｜전신과 제스처'],
  '♡ 雙手比心':['♡ Two-hand heart','♡ 両手ハート','♡ 양손 하트'],

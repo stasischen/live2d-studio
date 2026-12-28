@@ -33,7 +33,17 @@ header>button,#zoom,aside>*:not(#lab){display:none!important}
 #lab{display:grid;gap:6px}#lab .row{display:flex;gap:6px;flex-wrap:wrap}#lab button{flex:1;padding:10px 7px}#lab label{display:flex;justify-content:space-between}
 #lab b{color:#905681}#lab small{line-height:1.8;color:#786b83}#lab input{width:100%}
 @media(max-width:740px){section{display:block}article{height:48dvh;min-height:200px}aside{height:auto;min-height:0;padding:12px}#lab{gap:8px}}
-</style><main><header><h1><b>✦ 露妮</b>　Live 2D 工作室</h1><button id="bothHeart">♡ 雙手比心</button><button id="bothDown">自然垂手</button><button id="steps">左右踏步</button><button id="closet">造型</button><button id="wave">揮手</button><button id="tour">輪播表情</button><button id="act">播放試鏡</button><button id="reset">回正</button></header>
+header .code{color:#624176;font-weight:600;font-size:14px;text-decoration:none;padding:6px}
+header #make,#guide #copyPrompt{border:none;color:white;background:#68418c;padding:9px 15px;border-radius:18px;font-weight:600}
+#guide{width:min(94vw,480px);border:0;padding:24px;color:#403752;border-radius:24px;line-height:1.55}
+#guide::backdrop{background:#26164080}
+#guide form{float:right}
+#guide h2{font-size:21px;margin:4px 0}
+#request{padding:14px;background:#f5f1fa;border-radius:14px;overflow-wrap:anywhere;user-select:all;margin-bottom:12px}
+#guide .links{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+#guide a{color:#69408a}
+</style><main><header><h1><b>✦ 露妮</b>　Live 2D 工作室</h1>
+<button id="bothHeart">♡ 雙手比心</button><button id="bothDown">自然垂手</button><button id="steps">左右踏步</button><button id="closet">造型</button><button id="wave">揮手</button><button id="tour">輪播表情</button><button id="act">播放試鏡</button><button id="reset">回正</button></header>
 <section><article><div id="spark"></div><canvas id="stage"></canvas><canvas id="fx" style="pointer-events:none"></canvas><div id="msg">露妮載入中…</div><button id="zoom">上半身</button></article>
 <aside><div id="lab">
 <b>Live 2D 工作室</b>
@@ -110,9 +120,39 @@ main section,main article,#stage{width:100%!important;height:100%!important;disp
 @media(max-width:680px){#ab button{font-size:12px}#layoutAB svg{display:none}.brand strong{font-size:14px}}
 #ab #posesAB{flex-wrap:wrap;gap:2px}#ab #posesAB button{padding:5px 10px}
 @media(max-width:1060px){#ab .pick{flex-wrap:wrap}#ab #posesAB button{padding:4px 7px;min-height:30px}}
+#ab .abrow{flex-wrap:wrap}#ab #make,#ab #copyPrompt{background:#68418c;color:white}#ab .code{color:#624176}
 </style>
 <div id="ab">
 <div class="abrow"><div class="brand"><span class="mark"><svg viewBox="0 0 24 24" style="width:28px;height:28px"><path d="M20 14A9 9 0 0 1 10 3a9 9 0 1 0 10 11Z"/><path d="M18 2v7m-3.5-3.5h7M14 10v3m-1.5-1.5h3"/></svg></span><div><small><a style="color:inherit" href="index.html">← 露妮全身操作</a></small><strong>Live 2D 工作室</strong></div></div>
+<a class="code" href="https://github.com/stasischen/live2d-studio">GitHub ↗</a>
+<button id="make" type="button">讓 AI 幫你製作</button>
+<dialog id="guide">
+<form method="dialog"><button aria-label="Close">×</button></form>
+<h2>讓 AI 幫你製作</h2>
+<p>複製下方指令，和你的 PNG 一起交給 Agent。單張圖可以整體擺動，分層圖可以分別轉動。</p>
+<div id="request" tabindex="0">請讀 https://github.com/stasischen/live2d-studio/blob/main/AGENTS.md ，用我附的 PNG 製作可操作的角色網頁和 PSD。請實際執行、測試並交付檔案，保留原圖。</div>
+<button id="copyPrompt">複製指令</button> <span role="status" id="copied"></span>
+<div class="links">
+<a href="maker/demo.html">操作範例</a>
+<a href="AGENTS.md">Agent 指南</a>
+<a href="https://github.com/stasischen/live2d-studio/tree/main/skills/rig-2d-character">安裝 Skill</a>
+<a href="https://github.com/stasischen/live2d-studio/tree/main/maker">製作工具</a>
+<a href="https://github.com/stasischen/live2d-studio/tree/main/docs">圖文教學</a>
+<a href="https://github.com/stasischen/live2d-studio/blob/main/psd/lunni.psd">露妮 PSD</a>
+<a href="https://github.com/stasischen/live2d-studio">GitHub ↗</a>
+<a href="https://github.com/tsunehimatoi/psd2live">PSD2Live ↗</a>
+</div></dialog>
+<script>
+;(()=>{
+ const dialog=document.getElementById('guide'), status=document.getElementById('copied')
+ document.getElementById('make').onclick=()=>{status.textContent='';dialog.showModal()}
+ document.getElementById('copyPrompt').onclick=async()=>{
+  const node=document.getElementById('request')
+  try{await navigator.clipboard.writeText(node.textContent);status.textContent='已複製'}
+  catch{window.getSelection().selectAllChildren(node);status.textContent='請手動複製'}
+ }
+})()
+</script>
 <div class="switches" id="layoutAB"><button data-layout="side" class="active"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="8" height="16" rx="2"/><rect x="14" y="4" width="8" height="16" rx="2"/></svg>並排</button><button data-layout="wipe"><svg viewBox="0 0 24 24"><path d="M12 2v20M8 9l-4 3 4 3m8-6 4 3-4 3"/></svg>拉桿對照</button><button data-layout="solo">只看新版</button></div></div>
 <div class="abrow pick"><div class="switches" id="posesAB"></div><div class="tools">
 <button id="swapAB">角色右手</button><button id="closeAB" class="active">手部特寫</button><button id="armAB">含手肘</button><button id="wideAB">上半身</button></div></div>
