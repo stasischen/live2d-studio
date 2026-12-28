@@ -130,7 +130,7 @@ main section,main article,#stage{width:100%!important;height:100%!important;disp
 <form method="dialog"><button aria-label="Close">×</button></form>
 <h2>讓 AI 幫你製作</h2>
 <p>複製下方指令，和你的 PNG 一起交給 Agent。單張圖可以整體擺動，分層圖可以分別轉動。</p>
-<div id="request" tabindex="0">請讀 https://github.com/stasischen/live2d-studio/blob/main/AGENTS.md ，用我附的 PNG 製作可操作的角色網頁和 PSD。請實際執行、測試並交付檔案，保留原圖。</div>
+<div id="request" tabindex="0">請讀 <span id="guideUrl">https://stasischen.github.io/live2d-studio/AGENTS.md</span> ，用我附的 PNG 製作可操作的角色網頁和 PSD。請實際執行、測試並交付檔案，保留原圖。</div>
 <button id="copyPrompt">複製指令</button> <span role="status" id="copied"></span>
 <div class="links">
 <a href="maker/demo.html">操作範例</a>
@@ -144,6 +144,8 @@ main section,main article,#stage{width:100%!important;height:100%!important;disp
 </div></dialog>
 <script>
 ;(()=>{
+ if(['http:','https:'].includes(location.protocol))
+  document.getElementById('guideUrl').textContent=new URL('AGENTS.md',location.href).href
  const dialog=document.getElementById('guide'), status=document.getElementById('copied')
  document.getElementById('make').onclick=()=>{status.textContent='';dialog.showModal()}
  document.getElementById('copyPrompt').onclick=async()=>{
